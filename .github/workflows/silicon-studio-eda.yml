@@ -42,7 +42,7 @@ jobs:
           PDK_ROOT: ${{ runner.temp }}/volare
         run: |
           mkdir -p "$PDK_ROOT"
-          .eda-venv/bin/openlane --dockerized --pdk-root "$PDK_ROOT" --pdk sky130A --run-example spm
+          script -q -e -c ".eda-venv/bin/openlane --dockerized --pdk-root \"$PDK_ROOT\" --pdk sky130A --run-example spm" /dev/null
 
       - name: Collect generated EDA outputs
         if: always()
@@ -66,11 +66,11 @@ jobs:
         with:
           name: sky130a-openlane-spm-${{ github.run_number }}
           path: eda-output/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
 
       - name: Fail if no EDA run output was produced
-        if: always()
+        if: success()
         run: |
           if ! find eda-output -type f ! -name FILE_INDEX.txt ! -name NO_OUTPUT.txt | grep -q .; then
             echo "OpenLane produced no run artifacts; inspect the preceding logs."
