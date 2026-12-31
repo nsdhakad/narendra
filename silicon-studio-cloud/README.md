@@ -28,6 +28,17 @@ The GitHub Pages frontend now contains PDK, design-template and flow selectors, 
 7. On success, publish validated artifacts and report metrics; on failure, retain bounded logs and identify the failed stage.
 8. Expire temporary workspace and enforce artifact retention policy.
 
+## PDK catalogue and compatibility policy
+
+The frontend lists the technology presets surfaced by EEENHUB VLSI Studio: SKY130A, GF180MCU, IHP SG13G2, NC State FreePDK45, ASU PTM and generic SCMOS. They are not all equivalent PDKs:
+
+- **Open foundry PDKs:** SKY130A, GF180MCU and IHP SG13G2.
+- **Educational / research technology:** NC State FreePDK45.
+- **Predictive device models:** ASU PTM (not a complete foundry PDK).
+- **Teaching rule deck:** generic SCMOS lambda rules.
+
+EEENHUB's VLSI Studio describes educational decks inspired by these technologies; this repository does not bundle or redistribute those decks. A preset is selectable in the UI but must remain unavailable for a given flow until a corresponding worker image, model/library configuration and regression suite have been validated.
+
 ## Initial supported scope
 
 Start with small teaching workloads only:
