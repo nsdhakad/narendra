@@ -979,3 +979,108 @@ html[data-theme="light"] .pdk-die-mark span{color:#4c438f;border-color:#d8d1f7}
 @keyframes heroTagFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
 @keyframes heroDieFloat{0%,100%{margin-bottom:0}50%{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.hero-visual.hero-parallax .hero-chip-wrap,.hero-visual.hero-parallax .hero-orbit,.hero-visual.hero-parallax .hero-visual-grid,.hero-visual.hero-parallax .memory-cell,.hero-visual.hero-parallax .tag-pdk,.hero-visual.hero-parallax .pdk-die-mark{animation:none!important}}
+
+
+/* Theme contrast and logo visibility safeguards (shared across all pages). */
+:root{
+  color-scheme:dark;
+  --focus-ring:rgba(117,227,211,.48);
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --focus-ring:rgba(8,127,120,.28);
+}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:3px;
+}
+
+/* Institutional/company artwork often contains dark marks on transparent pixels.
+   A neutral light tile preserves the original logo colours in both themes. */
+img[src*="assets/logos/"],
+.org-logo-mini img,
+.academic-profile-card img,
+.logo-tile img{
+  background:#fff;
+  border-radius:6px;
+  padding:6px;
+  object-fit:contain;
+}
+.org-logo-mini,
+.academic-profile-logo,
+.logo-tile{
+  background:rgba(255,255,255,.96);
+  border:1px solid rgba(130,150,170,.24);
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+}
+html[data-theme="light"] img[src*="assets/logos/"],
+html[data-theme="light"] .org-logo-mini img,
+html[data-theme="light"] .academic-profile-card img,
+html[data-theme="light"] .logo-tile img{
+  background:#fff;
+}
+
+/* Light-theme text and metadata: cover older page-specific hard-coded dark-theme colours. */
+html[data-theme="light"] :where(
+  .eyebrow,.section-index,.section-aside,.hero-foot,.footer-note,.footer-copy,.back-top,
+  .timeline-entry time,.timeline-detail p,.entry-type,.card-number,.card-summary,
+  .card-chip-list i,.edu-degree small,.edu-degree .edu-thesis,.edu-arrow,
+  .impact-links small,.impact-links b,.page-link-card small,.gallery-item small,
+  .subpage-card p,.paper-entry p,.subpage-section .subtle,.subpage-list-item .meta,
+  .subpage-list-item .tags span,.activity-record small,.photo-album-content p,
+  .photo-repository-action p,.academic-profile-text small,.contact-kicker,.contact-sub
+){color:#526176}
+
+/* Buttons and interactive controls must retain readable foreground/background pairs. */
+html[data-theme="light"] :where(
+  button:not(.button-primary),.control-button,.theme-toggle,.abstract-button,
+  .system-action,.system-view-tabs button,.filter-button,.tab-button
+){
+  color:#203247;
+}
+html[data-theme="light"] :where(
+  button:not(.button-primary),.control-button,.theme-toggle,.abstract-button,
+  .system-action,.system-view-tabs button,.filter-button,.tab-button
+):not(:disabled){
+  border-color:#bdcbd9;
+}
+html[data-theme="light"] :where(
+  input,select,textarea,.search-input,.filter-control
+){
+  color:#172335;
+  background:#fff;
+  border-color:#c5d0de;
+}
+html[data-theme="light"] :where(input,select,textarea)::placeholder{color:#68798d;opacity:1}
+html[data-theme="light"] .button-primary{background:#087f78;color:#fff;border-color:#087f78}
+html[data-theme="light"] .button-primary:hover{background:#066b66;color:#fff}
+html[data-theme="light"] .button-ghost,
+html[data-theme="light"] .button-outline{background:#fff;color:#203247;border-color:#bdcbd9}
+html[data-theme="light"] .button-ghost:hover,
+html[data-theme="light"] .button-outline:hover{background:#edf7f6;color:#075f5a;border-color:#087f78}
+
+/* Dark-theme buttons and controls: prevent dark labels on dark surfaces. */
+html:not([data-theme="light"]) :where(
+  .button-ghost,.button-outline,.control-button,.theme-toggle,.abstract-button,
+  .system-action,.system-view-tabs button,.filter-button,.tab-button
+){color:#e8f0fa}
+html:not([data-theme="light"]) :where(input,select,textarea,.search-input,.filter-control){
+  color:#f1f5fb;background:#101d2d;border-color:#354860;
+}
+html:not([data-theme="light"]) :where(input,select,textarea)::placeholder{color:#a4b2c5;opacity:1}
+
+/* Readable status chips, tags and hover/focus states in light mode. */
+html[data-theme="light"] :where(.entry-type,.card-chip-list i,.subpage-list-item .tags span){
+  background:#f3f6fa;border-color:#d2dce7;color:#40546b;
+}
+html[data-theme="light"] :where(.page-link-card,.gallery-item,.subpage-callout,.subpage-card){
+  color:#172335;
+}
+html[data-theme="light"] :where(.page-link-card strong,.gallery-item strong,.subpage-card h3){
+  color:#172335;
+}
+html[data-theme="light"] :where(.page-link-card:hover,.gallery-item:hover,.subpage-card:hover){
+  border-color:var(--teal);
+}
