@@ -1176,3 +1176,76 @@ html[data-theme="light"] main :where(.system-action-primary,.button-primary){
 html:not([data-theme="light"]) main :where(.system-action-primary,.button-primary){
   color:#07131b !important;background:var(--teal) !important;
 }
+
+
+/* Screenshot-led refinements: keep content readable in both themes. */
+html[data-theme="light"] .impact {
+  background: #eef3f8 !important;
+}
+html[data-theme="light"] .impact .section-heading {
+  color: #172335 !important;
+}
+html[data-theme="light"] .impact .section-heading em {
+  background: linear-gradient(105deg, #087f78 2%, #5146a8 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .impact .body-copy {
+  color: #405169 !important;
+}
+html[data-theme="light"] .impact-links,
+html[data-theme="light"] .impact-links > a {
+  border-color: #c5d0de !important;
+}
+html[data-theme="light"] .impact-links small {
+  color: #526176 !important;
+}
+html[data-theme="light"] .impact-links b {
+  color: #526176 !important;
+}
+html[data-theme="light"] .impact .inline-link {
+  color: #087f78 !important;
+}
+html[data-theme="light"] .research .section-heading,
+html[data-theme="light"] .research .section-aside,
+html[data-theme="light"] .research .research-explainer {
+  color: #172335;
+}
+html[data-theme="light"] .research .research-card {
+  color: #172335;
+}
+html[data-theme="light"] .research .research-card p,
+html[data-theme="light"] .research .research-card small {
+  color: #526176;
+}
+html[data-theme="light"] .research .selected-focus,
+html[data-theme="light"] .research .comparison-panel {
+  color: #172335;
+  background: #fff;
+  border-color: #cbd6e3;
+}
+html[data-theme="light"] .research .comparison-panel :where(p, small, label, .mono) {
+  color: #526176;
+}
+html[data-theme="light"] .research .comparison-panel :where(strong, h3, h4) {
+  color: #172335;
+}
+
+/* Reveal animation is enabled only after its observer is installed.
+   A timeout fallback prevents content remaining transparent if observation fails. */
+.reveal { opacity: 1; transform: none; }
+.reveal-motion-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.reveal-motion-ready .reveal {
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-motion-ready .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-motion-ready .reveal { transition: none; }
+}
