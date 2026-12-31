@@ -61,43 +61,43 @@
 @media(max-width:520px){.dm-latency-row{grid-template-columns:90px minmax(0,1fr);gap:6px}.dm-latency-value{grid-column:2}.dm-latency-title{align-items:flex-start}}\
 @media(max-width:520px){.dm-result-grid{grid-template-columns:1fr}.dm-stats strong{font-size:17px}}\
 .dm-note{margin-top:9px;font-size:11px;opacity:.65}\
-@media(prefers-reduced-motion:reduce){.dm-progress span{transition:none}}\\
-/* High-contrast controls and explanatory copy for the data-movement demo. */\\
-#data-movement{color:#e6eef8!important;--muted:#b0bfd0;--accent:#75e3d3}\\
-#data-movement .dm-kicker{color:#a9bbce!important;opacity:1}\\
-#data-movement .dm-title{color:#f1f5fb!important;opacity:1}\\
-#data-movement .dm-sub{color:#b8c6d6!important;opacity:1}\\
-#data-movement .dm-card{background:#111e2d;border-color:#34485e}\\
-#data-movement .dm-controls label{color:#dce7f2!important;opacity:1}\\
-#data-movement .dm-btn{color:#eaf2fb!important;border-color:#8295aa;background:#18283a;opacity:1;min-height:36px}\\
-#data-movement .dm-btn:hover,#data-movement .dm-btn:focus-visible{color:#75e3d3!important;border-color:#75e3d3;background:#1a3443}\\
-#data-movement .dm-lane h3{color:#f0f5fb!important;opacity:1}\\
-#data-movement .dm-lane p{color:#c1cedd!important;opacity:1}\\
-#data-movement .dm-phase{color:#b8c8d8!important;opacity:1}\\
-#data-movement .dm-stat{color:#c1cedd;background:#1a2a3b}\\
-#data-movement .dm-stats strong{color:#f1f5fb!important}\\
-#data-movement .dm-stats small{color:#aebed0!important}\\
-#data-movement .dm-latency{background:#101d2b;border-color:#36586a}\\
-#data-movement .dm-latency-title{color:#f0f5fb!important}\\
-#data-movement .dm-latency-title small,#data-movement .dm-latency-note{color:#b3c2d2!important}\\
-#data-movement .dm-latency-name{color:#c4d1df!important}\\
-#data-movement .dm-latency-value{color:#f1f5fb!important}\\
-#data-movement .dm-latency-speedup{color:#75e3d3!important}\\
-#data-movement .dm-note{color:#b7c5d5!important;opacity:1}\\
-html[data-theme="light"] #data-movement{color:#172335!important}\\
-html[data-theme="light"] #data-movement .dm-title{color:#172335!important}\\
-html[data-theme="light"] #data-movement .dm-sub{color:#405169!important}\\
-html[data-theme="light"] #data-movement .dm-card{background:#fff;border-color:#cbd6e3}\\
-html[data-theme="light"] #data-movement .dm-controls label,html[data-theme="light"] #data-movement .dm-lane h3{color:#172335!important}\\
-html[data-theme="light"] #data-movement .dm-btn{color:#172335!important;background:#f5f8fc;border-color:#71839a}\\
-html[data-theme="light"] #data-movement .dm-lane p,html[data-theme="light"] #data-movement .dm-phase,html[data-theme="light"] #data-movement .dm-note{color:#405169!important}\\
-html[data-theme="light"] #data-movement .dm-stat{color:#405169;background:#edf2f8}\\
-html[data-theme="light"] #data-movement .dm-stats strong{color:#172335!important}\\
-html[data-theme="light"] #data-movement .dm-stats small,html[data-theme="light"] #data-movement .dm-latency-title small,html[data-theme="light"] #data-movement .dm-latency-note{color:#526176!important}\\
-html[data-theme="light"] #data-movement .dm-latency{background:#f5f8fc}\\
-html[data-theme="light"] #data-movement .dm-latency-name{color:#405169!important}\\
-html[data-theme="light"] #data-movement .dm-latency-value{color:#172335!important}\\
-html[data-theme="light"] #data-movement .dm-latency-title{color:#172335!important}\\
+@media(prefers-reduced-motion:reduce){.dm-progress span{transition:none}}\
+/* High-contrast controls and explanatory copy for the data-movement demo. */\
+#data-movement{color:#e6eef8!important;--muted:#b0bfd0;--accent:#75e3d3}\
+#data-movement .dm-kicker{color:#a9bbce!important;opacity:1}\
+#data-movement .dm-title{color:#f1f5fb!important;opacity:1}\
+#data-movement .dm-sub{color:#b8c6d6!important;opacity:1}\
+#data-movement .dm-card{background:#111e2d;border-color:#34485e}\
+#data-movement .dm-controls label{color:#dce7f2!important;opacity:1}\
+#data-movement .dm-btn{color:#eaf2fb!important;border-color:#8295aa;background:#18283a;opacity:1;min-height:36px}\
+#data-movement .dm-btn:hover,#data-movement .dm-btn:focus-visible{color:#75e3d3!important;border-color:#75e3d3;background:#1a3443}\
+#data-movement .dm-lane h3{color:#f0f5fb!important;opacity:1}\
+#data-movement .dm-lane p{color:#c1cedd!important;opacity:1}\
+#data-movement .dm-phase{color:#b8c8d8!important;opacity:1}\
+#data-movement .dm-stat{color:#c1cedd;background:#1a2a3b}\
+#data-movement .dm-stats strong{color:#f1f5fb!important}\
+#data-movement .dm-stats small{color:#aebed0!important}\
+#data-movement .dm-latency{background:#101d2b;border-color:#36586a}\
+#data-movement .dm-latency-title{color:#f0f5fb!important}\
+#data-movement .dm-latency-title small,#data-movement .dm-latency-note{color:#b3c2d2!important}\
+#data-movement .dm-latency-name{color:#c4d1df!important}\
+#data-movement .dm-latency-value{color:#f1f5fb!important}\
+#data-movement .dm-latency-speedup{color:#75e3d3!important}\
+#data-movement .dm-note{color:#b7c5d5!important;opacity:1}\
+html[data-theme="light"] #data-movement{color:#172335!important}\
+html[data-theme="light"] #data-movement .dm-title{color:#172335!important}\
+html[data-theme="light"] #data-movement .dm-sub{color:#405169!important}\
+html[data-theme="light"] #data-movement .dm-card{background:#fff;border-color:#cbd6e3}\
+html[data-theme="light"] #data-movement .dm-controls label,html[data-theme="light"] #data-movement .dm-lane h3{color:#172335!important}\
+html[data-theme="light"] #data-movement .dm-btn{color:#172335!important;background:#f5f8fc;border-color:#71839a}\
+html[data-theme="light"] #data-movement .dm-lane p,html[data-theme="light"] #data-movement .dm-phase,html[data-theme="light"] #data-movement .dm-note{color:#405169!important}\
+html[data-theme="light"] #data-movement .dm-stat{color:#405169;background:#edf2f8}\
+html[data-theme="light"] #data-movement .dm-stats strong{color:#172335!important}\
+html[data-theme="light"] #data-movement .dm-stats small,html[data-theme="light"] #data-movement .dm-latency-title small,html[data-theme="light"] #data-movement .dm-latency-note{color:#526176!important}\
+html[data-theme="light"] #data-movement .dm-latency{background:#f5f8fc}\
+html[data-theme="light"] #data-movement .dm-latency-name{color:#405169!important}\
+html[data-theme="light"] #data-movement .dm-latency-value{color:#172335!important}\
+html[data-theme="light"] #data-movement .dm-latency-title{color:#172335!important}\
 ';
 
   function el(tag, attrs, html) {
