@@ -121,7 +121,7 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
   inverter:{file:'cmos_inverter.sp',flow:'spice',hint:'SPICE starter · transient simulation deck',code:`* CMOS inverter starter deck - adapt device models to the selected PDK\n.param VDD=1.8\nVDD vdd 0 {VDD}\nVIN in 0 PULSE(0 {VDD} 0 100p 100p 5n 10n)\n* Replace placeholders with the PDK model include and correct device names.\n.include "YOUR_PDK_MODEL_FILE"\nMP out in vdd vdd pmos W=1u L=0.15u\nMN out in 0 0 nmos W=0.5u L=0.15u\nCLOAD out 0 10f\n.tran 10p 40n\n.control\nrun\nplot v(in) v(out)\n.endc\n.end\n`}
  };
  const consoleEl=$('#studioConsole'),status=$('#studioJobStatus'),jobId=$('#studioJobId'),artifacts=$('#studioArtifacts');
- let pollHandle=null,jobActive=false;
+ let pollHandle=null,jobActive=false;const jobAccessTokens=new Map();
  function log(s){consoleEl.textContent=s}
  function load(){const x=samples[template.value];source.value=x.code;$('#studioFilename').textContent=x.file;$('#studioSourceHint').textContent=x.hint;flow.value=x.flow;updateCount();resetStages()}
  function updateCount(){$('#studioCharCount').textContent=source.value.length+' characters'}
@@ -152,14 +152,16 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
    if(!turnstileToken)throw new Error('Complete the Cloudflare security check before submitting.');
    const response=await fetch(api+'/api/v1/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pdk:pdk.value,flow:flow.value,template:template.value,source:text,source_filename:samples[template.value].file,turnstile_token:turnstileToken})});
    if(!response.ok)throw new Error('Job submission failed ('+response.status+').');
-   const job=await response.json();if(!job.job_id)throw new Error('Runner response did not include job_id.');
+   const job=await response.json();if(!job.job_id||!job.access_token)throw new Error('Runner response did not include private job credentials.');
+    jobAccessTokens.set(job.job_id,job.access_token);
    jobId.textContent='JOB '+job.job_id;status.textContent='Job queued: '+(job.status||'queued');log('Job '+job.job_id+'\nPDK: '+pdk.value+'\nFlow: '+flow.value+'\nStatus: '+(job.status||'queued'));
    pollHandle=setInterval(()=>poll(api,job.job_id),4000);await poll(api,job.job_id);
   }catch(e){jobActive=false;setStage('validate','active');status.textContent=e.message;log('Cloud runner error: '+e.message+'\nNo successful execution is being reported.')}
  }
  async function poll(api,id){
   try{
-   const r=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id));if(!r.ok)throw new Error('Status request failed ('+r.status+').');
+   const accessToken=jobAccessTokens.get(id);if(!accessToken)throw new Error('Private job access token is unavailable. Submit the job again in this browser session.');
+    const r=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id),{headers:{'Authorization':'Bearer '+accessToken}});if(!r.ok)throw new Error('Status request failed ('+r.status+').');
    const j=await r.json();status.textContent='Job '+(j.status||'running');log((j.logs||'Job '+id+' · '+(j.status||'running'))+'');
    const stages=['validate','synth','floorplan','place','route','verify','gds'];const idx=stages.indexOf(j.stage);
    stages.forEach((s,i)=>{if(i<idx)setStage(s,'complete');else if(i===idx)setStage(s,'running')});
@@ -168,7 +170,8 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
     if(j.status==='succeeded'){stages.forEach(s=>setStage(s,'complete'));status.textContent='Execution completed.'}
     else status.textContent='Job '+j.status+'. Inspect the console and reports.';
     const links=Array.isArray(j.artifacts)?j.artifacts:[];
-    artifacts.innerHTML='<b>ARTIFACTS</b>'+ (links.length?links.map(a=>{const link=document.createElement('a');link.href=api+'/api/v1/jobs/'+encodeURIComponent(id)+'/artifacts/'+encodeURIComponent(a.id);link.textContent=a.name||a.id;link.target='_blank';link.rel='noopener noreferrer';return link.outerHTML}).join(''):'<span>No artifacts returned by runner.</span>');
+    artifacts.innerHTML='<b>ARTIFACTS</b>';
+     if(links.length){links.forEach(a=>{const link=document.createElement('button');link.type='button';link.className='studio-secondary-btn';link.textContent='Download '+(a.name||a.id);link.addEventListener('click',async()=>{try{link.disabled=true;const file=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id)+'/artifacts/'+encodeURIComponent(a.id),{headers:{'Authorization':'Bearer '+accessToken}});if(!file.ok)throw new Error('Artifact download failed ('+file.status+').');const blob=await file.blob();const objectUrl=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=objectUrl;anchor.download='eda-artifact-'+a.id+'.zip';document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(objectUrl);}catch(err){status.textContent=err.message;}finally{link.disabled=false;}});artifacts.appendChild(link);});}else{const empty=document.createElement('span');empty.textContent='No artifacts returned by runner.';artifacts.appendChild(empty);}
    }
   }catch(e){if(pollHandle)clearInterval(pollHandle);pollHandle=null;jobActive=false;status.textContent=e.message;log('Unable to retrieve job status: '+e.message)}
  }
