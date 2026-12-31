@@ -163,11 +163,13 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
    const accessToken=jobAccessTokens.get(id);if(!accessToken)throw new Error('Private job access token is unavailable. Submit the job again in this browser session.');
     const r=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id),{headers:{'Authorization':'Bearer '+accessToken}});if(!r.ok)throw new Error('Status request failed ('+r.status+').');
    const j=await r.json();status.textContent='Job '+(j.status||'running');log((j.logs||'Job '+id+' · '+(j.status||'running'))+'');
+   const stages=['validate','synth','floorplan','place','route','verify','gds'];const idx=stages.indexOf(j.stage);const pct=j.status==='succeeded'?100:(idx<0?0:Math.round((idx+1)/stages.length*100));const bar=$('#studioProgressBar'),pctEl=$('#studioProgressPercent'),progressText=$('#studioProgressText');if(bar)bar.style.width=pct+'%';if(pctEl)pctEl.textContent=pct+'%';if(progressText)progressText.textContent=j.status==='succeeded'?'Execution completed':(j.stage?j.stage.replace(/_/g,' ').toUpperCase():'Queued / preparing');
+   
    const stages=['validate','synth','floorplan','place','route','verify','gds'];const idx=stages.indexOf(j.stage);
    stages.forEach((s,i)=>{if(i<idx)setStage(s,'complete');else if(i===idx)setStage(s,'running')});
    if(j.status==='succeeded'||j.status==='failed'||j.status==='cancelled'){
     clearInterval(pollHandle);pollHandle=null;jobActive=false;
-    if(j.status==='succeeded'){stages.forEach(s=>setStage(s,'complete'));status.textContent='Execution completed.'}
+    if(j.status==='succeeded'){stages.forEach(s=>setStage(s,'complete'));status.textContent='Execution completed.';const achievement=$('#studioAchievement');if(achievement)achievement.hidden=false}
     else status.textContent='Job '+j.status+'. Inspect the console and reports.';
     const links=Array.isArray(j.artifacts)?j.artifacts:[];
     artifacts.innerHTML='<b>ARTIFACTS</b>';
@@ -210,6 +212,7 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
  const qEl=document.getElementById('jobQuizQuestion'),opts=document.getElementById('jobQuizOptions'),feedback=document.getElementById('jobQuizFeedback');
  const renderQuestion=()=>{if(!qEl)return;answered=false;const q=questions[question];qEl.textContent=q.q;feedback.textContent='Choose an answer to reveal the explanation.';opts.innerHTML='';q.o.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(answered)return;answered=true;feedback.textContent=(i===q.a?'Correct. ':'Not quite. ')+q.e;opts.querySelectorAll('button').forEach((x,n)=>{x.disabled=true;x.classList.toggle('correct',n===q.a);x.classList.toggle('incorrect',n===i&&i!==q.a)})});opts.appendChild(b)})};
  document.getElementById('jobInsightNext')?.addEventListener('click',()=>{insight=(insight+1)%insights.length;renderInsight()});
+ setInterval(()=>{insight=(insight+1)%insights.length;renderInsight()},12000);
  document.getElementById('jobQuizNext')?.addEventListener('click',()=>{question=(question+1)%questions.length;renderQuestion()});
  renderInsight();renderQuestion();
 })();
