@@ -1,0 +1,66 @@
+# Silicon Design Studio — cloud runner architecture
+
+This directory defines the first backend contract for the Learning Hub's cloud-executed EDA workbench.
+
+## Current state
+
+The GitHub Pages frontend now contains PDK, design-template and flow selectors, editable starter source, a seven-stage progress view, job console and artifact area. It submits only when `window.SILICON_STUDIO_API_BASE` is configured. Without that setting it explicitly blocks submission; no simulated EDA success is shown.
+
+**The cloud execution service is not deployed by this repository commit.** A separate compute environment, container registry, object storage, queue and API deployment are required before users can run real EDA jobs.
+
+## Recommended deployment
+
+- **API:** FastAPI service behind HTTPS, with authenticated user/project/job endpoints.
+- **Queue:** Redis + Celery/RQ or a managed queue. API requests enqueue jobs; workers execute them asynchronously.
+- **Workers:** Ephemeral, non-root containers with pinned tool and PDK images. Separate images for RTL-to-GDSII and SPICE/custom-layout flows.
+- **Storage:** Private object storage for source snapshots, logs, reports, netlists, waveforms, DEF and GDSII. Use short-lived signed download URLs.
+- **Metadata:** PostgreSQL for users, projects, job state, tool/PDK versions, quotas and artifact metadata.
+- **Observability:** Structured stage logs, resource metrics, job timeouts, cancellation, worker health and audit events.
+
+## Job lifecycle
+
+1. Authenticate user; enforce project permissions, source size limits and quotas.
+2. Validate PDK + flow + template compatibility against a server-side allowlist.
+3. Snapshot source and configuration; assign immutable job ID.
+4. Queue the job; return `202 Accepted`.
+5. Worker starts an isolated container with CPU, memory, disk and wall-clock limits, no privileged mode, restricted network egress and read-only tool/PDK mounts.
+6. Execute one stage at a time; persist stage status and logs.
+7. On success, publish validated artifacts and report metrics; on failure, retain bounded logs and identify the failed stage.
+8. Expire temporary workspace and enforce artifact retention policy.
+
+## Initial supported scope
+
+Start with small teaching workloads only:
+- SKY130 RTL-to-GDSII: 4-bit counter and small FSM, after pinning a tested OpenROAD/OpenLane flow and PDK release.
+- SKY130/GF180MCU SPICE: inverter simulation only after a verified model include and device naming are configured for each PDK.
+- Add more complex designs only after per-PDK regression tests and worker capacity checks.
+
+Do not promise that all tools, PDKs, standard-cell libraries or verification decks are interchangeable. Do not describe open-PDK educational checks as foundry manufacturing sign-off.
+
+## Frontend configuration
+
+Set the API base URL before `learning-hub.js` executes, for example through deployment-specific configuration:
+
+```html
+<script>window.SILICON_STUDIO_API_BASE = "https://studio-api.example.org";</script>
+```
+
+The client expects the API contract in `openapi.yaml`. Use HTTPS, CORS allowlisting for the Learning Hub origin, authentication (prefer secure same-site session or short-lived bearer token), CSRF protection where cookies are used, and strict server-side validation. Never place service secrets in the static website.
+
+## Security requirements
+
+- Treat submitted RTL, SPICE, Tcl, constraints and uploaded files as untrusted code.
+- Run jobs in disposable containers/VMs; no host mounts, Docker socket, cloud metadata access or privileged capabilities.
+- Deny outbound network by default; allow only required internal artifact endpoints.
+- Apply per-user concurrency, CPU, RAM, disk, source-size and execution-time limits.
+- Pin container digests, EDA versions, PDK commits and flow configuration hashes; record them with every job.
+- Scan and validate artifact paths; prevent path traversal and executable downloads.
+- Keep projects private by default and define retention/deletion controls.
+
+## Milestones
+
+1. **Frontend/API contract (implemented in this repository):** workbench UI, starter templates, submission/polling client and this API contract.
+2. **Runnable backend MVP:** authenticated API, queue, one SKY130 RTL worker, job logs and downloadable reports.
+3. **PDK expansion:** validated GF180MCU flow and PDK-specific SPICE worker.
+4. **Interactive results:** waveform/report viewers, layout preview, DRC/LVS and STA summaries.
+5. **Project workspace:** save/resume, versioned source, collaboration and quotas.
