@@ -38,19 +38,28 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-  // Section reveals, progress bar, and navigation affordances.
-  const revealEls = $$('.reveal');
+  // Section reveals: content stays visible by default; motion is progressive enhancement.
+  const revealEls = $('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -25px 0px' });
-    revealEls.forEach(el => revealObserver.observe(el));
-  } else revealEls.forEach(el => el.classList.add('is-visible'));
+    try {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+      document.documentElement.classList.add('reveal-motion-ready');
+      // Never leave content hidden if the observer does not fire (e.g. browser quirks).
+      window.setTimeout(() => revealEls.forEach(el => el.classList.add('is-visible')), 1800);
+    } catch (_) {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
 
   const progress = $('#readingProgress');
   function updateProgress() {
