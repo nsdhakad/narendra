@@ -4,9 +4,9 @@ This directory defines the first backend contract for the Learning Hub's cloud-e
 
 ## Current state
 
-A zero-infrastructure-cost public demo workflow is now included at `.github/workflows/silicon-studio-eda.yml`. It uses a GitHub-hosted Ubuntu runner, installs OpenLane 2, runs the checked-in SPM reference design against SKY130A, and uploads run outputs as a seven-day workflow artifact. Start it from **Actions → Free SKY130A EDA demo → Run workflow** and explicitly confirm the run. The Learning Hub cloud button opens this workflow. This is a fixed reference-design demo: it does not yet transmit the text edited in the browser, and GitHub Actions is not a persistent job API.
+A zero-infrastructure-cost public demo workflow is now included at `.github/workflows/silicon-studio-eda.yml`. It uses a GitHub-hosted Ubuntu runner, installs OpenLane 2, runs the checked-in SPM reference design against SKY130A, and uploads run outputs as a seven-day workflow artifact. Start it from **Actions → Free SKY130A EDA demo → Run workflow** and explicitly confirm the run. The Learning Hub does not redirect visitors to GitHub. The hosted workflow is an internal engineering test only; it is not the user-facing execution service. The workbench submits the edited source only when a separately deployed HTTPS job API is configured.
 
-The GitHub Pages frontend now contains PDK, design-template and flow selectors, editable starter source, a seven-stage progress view, job console and artifact area. It submits only when `window.SILICON_STUDIO_API_BASE` is configured. Without that setting it explicitly blocks submission; no simulated EDA success is shown.
+The GitHub Pages frontend now contains PDK, design-template and flow selectors, editable starter source, a seven-stage progress view, job console and artifact area. It submits only when `window.SILICON_STUDIO_API_BASE` is configured. Without that setting it keeps the user on the Learning Hub, clearly reports that cloud execution is not connected, and does not simulate success. The source remains in the browser and can be downloaded for local execution.
 
 **The cloud execution service is not deployed by this repository commit.** A separate compute environment, container registry, object storage, queue and API deployment are required before users can run real EDA jobs.
 
