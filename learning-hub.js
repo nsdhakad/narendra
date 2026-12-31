@@ -106,7 +106,11 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
  });
 })();
 
-/* Cloud silicon workbench client. Real execution requires window.SILICON_STUDIO_API_BASE. */
+/* Turnstile callbacks for Silicon Studio cloud job submission. */
+window.siliconStudioTurnstileSuccess = token => { window.SILICON_STUDIO_TURNSTILE_TOKEN = token; };
+window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_TOKEN = ""; };
+
+/* Cloud silicon workbench client. */
 (() => {
  const $=s=>document.querySelector(s);
  const source=$('#studioSource'),template=$('#studioTemplate'),pdk=$('#studioPdk'),flow=$('#studioFlow'),mode=$('#studioMode');
@@ -131,8 +135,8 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
   if(jobActive)return;
   const api=(window.SILICON_STUDIO_API_BASE||'').replace(/\/$/,'');
   if(!api){
-   status.textContent='Cloud execution is not connected yet. Your source has not been uploaded or executed.';
-   log('Cloud runner is not configured. This workbench will not redirect you to GitHub or report a simulated result. Your source remains in this browser.\\n\\nTo enable Run in Cloud, the HTTPS job API must be deployed and configured by the site administrator. You can still download your source and run it with the local Docker setup.');
+   status.textContent='Cloud execution API is not configured.';
+   log('Cloud execution API is not configured.');
    return
   }
   if((flow.value==='rtl'&&samples[template.value].flow!=='rtl')||(flow.value==='spice'&&samples[template.value].flow!=='spice')){status.textContent='Template and flow do not match.';return}
@@ -142,7 +146,9 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
   if(flow.value==='spice'&&!/^\.end\s*$/im.test(text)){status.textContent='SPICE validation: expected an .end statement.';return}
   jobActive=true;status.textContent='Submitting job…';log('Submitting source and flow configuration to cloud runner…');resetStages();setStage('validate','running');
   try{
-   const response=await fetch(api+'/api/v1/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pdk:pdk.value,flow:flow.value,template:template.value,source:text,source_filename:samples[template.value].file})});
+   const turnstileToken=window.SILICON_STUDIO_TURNSTILE_TOKEN||'';
+   if(!turnstileToken)throw new Error('Complete the Cloudflare security check before submitting.');
+   const response=await fetch(api+'/api/v1/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pdk:pdk.value,flow:flow.value,template:template.value,source:text,source_filename:samples[template.value].file,turnstile_token:turnstileToken})});
    if(!response.ok)throw new Error('Job submission failed ('+response.status+').');
    const job=await response.json();if(!job.job_id)throw new Error('Runner response did not include job_id.');
    jobId.textContent='JOB '+job.job_id;status.textContent='Job queued: '+(job.status||'queued');log('Job '+job.job_id+'\nPDK: '+pdk.value+'\nFlow: '+flow.value+'\nStatus: '+(job.status||'queued'));
