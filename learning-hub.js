@@ -131,10 +131,9 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
   if(jobActive)return;
   const api=(window.SILICON_STUDIO_API_BASE||'').replace(/\/$/,'');
   if(!api){
-   if(pdk.value!=='sky130'||flow.value!=='rtl'){status.textContent='The free hosted demo currently supports only SKY130A RTL-to-GDSII. Select SKY130A and RTL, or use local execution for other presets.';log('Free cloud demo compatibility: SKY130A + RTL-to-GDSII only. The hosted workflow runs a checked-in OpenLane 2 reference design; it does not upload the edited browser source.');return}
-   status.textContent='Opening the free GitHub Actions runner. Confirm “Run workflow” on GitHub to start the checked-in OpenLane demo.';
-   log('Free cloud demo: GitHub Actions will run the checked-in OpenLane 2 SPM reference design on SKY130A.\\n\\nImportant: this first free runner does not submit the edited text in this browser. Use Download local starter for your own edited source.');
-   window.open('https://github.com/nsdhakad/narendra/actions/workflows/silicon-studio-eda.yml','_blank','noopener');return
+   status.textContent='Cloud execution is not connected yet. Your source has not been uploaded or executed.';
+   log('Cloud runner is not configured. This workbench will not redirect you to GitHub or report a simulated result. Your source remains in this browser.\\n\\nTo enable Run in Cloud, the HTTPS job API must be deployed and configured by the site administrator. You can still download your source and run it with the local Docker setup.');
+   return
   }
   if((flow.value==='rtl'&&samples[template.value].flow!=='rtl')||(flow.value==='spice'&&samples[template.value].flow!=='spice')){status.textContent='Template and flow do not match.';return}
   const text=source.value.trim();
@@ -166,7 +165,7 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
   }catch(e){if(pollHandle)clearInterval(pollHandle);pollHandle=null;jobActive=false;status.textContent=e.message;log('Unable to retrieve job status: '+e.message)}
  }
  const runButton=$('#studioRun');
- function updateMode(){const local=mode&&mode.value==='local';runButton.textContent=local?'Local mode · see setup guide':'Run free cloud demo ↗';status.textContent=local?'Local mode: download the source and follow silicon-studio-cloud/LOCAL-DOCKER.md.':'Free cloud demo: SKY130A reference design via GitHub Actions. Your edited browser source is not uploaded.'}
+ function updateMode(){const local=mode&&mode.value==='local';runButton.textContent=local?'Local mode · see setup guide':'Run in Cloud';status.textContent=local?'Local mode: download the source and follow the local Docker setup guide.':'Cloud mode: submit your edited source to the website job API when the service is configured.'}
  if(mode)mode.addEventListener('change',updateMode);
  $('#studioDownload').addEventListener('click',()=>{
   const blob=new Blob([source.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=samples[template.value].file;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
