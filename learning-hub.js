@@ -165,14 +165,14 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
    const j=await r.json();status.textContent='Job '+(j.status||'running');log((j.logs||'Job '+id+' · '+(j.status||'running'))+'');
    const stages=['validate','synth','floorplan','place','route','verify','gds'];const idx=stages.indexOf(j.stage);const pct=j.status==='succeeded'?100:(idx<0?0:Math.round((idx+1)/stages.length*100));const bar=$('#studioProgressBar'),pctEl=$('#studioProgressPercent'),progressText=$('#studioProgressText');if(bar)bar.style.width=pct+'%';if(pctEl)pctEl.textContent=pct+'%';if(progressText)progressText.textContent=j.status==='succeeded'?'Execution completed':(j.stage?j.stage.replace(/_/g,' ').toUpperCase():'Queued / preparing');
    
-   const stages=['validate','synth','floorplan','place','route','verify','gds'];const idx=stages.indexOf(j.stage);
    stages.forEach((s,i)=>{if(i<idx)setStage(s,'complete');else if(i===idx)setStage(s,'running')});
    if(j.status==='succeeded'||j.status==='failed'||j.status==='cancelled'){
     clearInterval(pollHandle);pollHandle=null;jobActive=false;
-    if(j.status==='succeeded'){stages.forEach(s=>setStage(s,'complete'));status.textContent='Execution completed.';const achievement=$('#studioAchievement');if(achievement)achievement.hidden=false}
+    if(j.status==='succeeded'){stages.forEach(s=>setStage(s,'complete'));status.textContent='Execution completed.'}
     else status.textContent='Job '+j.status+'. Inspect the console and reports.';
     const links=Array.isArray(j.artifacts)?j.artifacts:[];
     artifacts.innerHTML='<b>ARTIFACTS</b>';
+    if(j.status==='succeeded'){const achievement=document.createElement('span');achievement.textContent='Milestone unlocked: first cloud design run completed.';achievement.className='job-achievement';artifacts.appendChild(achievement)}
      if(links.length){links.forEach(a=>{const link=document.createElement('button');link.type='button';link.className='studio-secondary-btn';link.textContent='Download '+(a.name||a.id);link.addEventListener('click',async()=>{try{link.disabled=true;const file=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id)+'/artifacts/'+encodeURIComponent(a.id),{headers:{'Authorization':'Bearer '+accessToken}});if(!file.ok)throw new Error('Artifact download failed ('+file.status+').');const blob=await file.blob();const objectUrl=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=objectUrl;anchor.download='eda-artifact-'+a.id+'.zip';document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(objectUrl);}catch(err){status.textContent=err.message;}finally{link.disabled=false;}});artifacts.appendChild(link);});}else{const empty=document.createElement('span');empty.textContent='No artifacts returned by runner.';artifacts.appendChild(empty);}
    }
   }catch(e){if(pollHandle)clearInterval(pollHandle);pollHandle=null;jobActive=false;status.textContent=e.message;log('Unable to retrieve job status: '+e.message)}
