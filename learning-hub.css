@@ -165,3 +165,10 @@
 .job-companion-links{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.job-companion-links a{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:4px;text-decoration:none;background:var(--bg-soft)}.job-companion-links b{font-size:10px;color:var(--ink)}.job-companion-links span{font-size:8px;color:var(--muted)}
 .job-companion-foot{font-size:9px;color:var(--muted);line-height:1.6;margin:12px 0 0}
 @media(max-width:760px){.job-companion-head{display:block}.job-companion-live{display:inline-block;margin-top:10px}.job-companion-grid{grid-template-columns:1fr}.job-companion-links{grid-template-columns:repeat(2,1fr)}}
+
+.studio-progress{margin:12px 0 16px;padding:12px;border:1px solid var(--line);border-radius:5px;background:var(--bg-soft)}
+.studio-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font:9px "DM Mono",monospace;color:var(--teal)}
+.studio-progress-track{height:7px;margin:9px 0 6px;border-radius:8px;overflow:hidden;background:var(--panel2)}
+.studio-progress-track i{display:block;width:0;height:100%;border-radius:8px;background:var(--teal);transition:width .35s ease}
+.studio-progress small{font-size:8px;color:var(--muted)}
+#studioAchievement{padding:8px 10px;border:1px solid #35a875;border-radius:4px;color:#35a875;font-size:9px;font-weight:800}
