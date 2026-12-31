@@ -1,0 +1,116 @@
+openapi: 3.1.0
+info:
+  title: Silicon Design Studio Job API
+  version: 0.1.0
+  description: Asynchronous, isolated EDA job submission and artifact retrieval.
+servers:
+  - url: https://studio-api.example.org
+paths:
+  /api/v1/jobs:
+    post:
+      summary: Submit an EDA job
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobSubmission'
+      responses:
+        '202':
+          description: Job accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Invalid source or incompatible PDK/flow/template
+        '401':
+          description: Authentication required
+        '429':
+          description: User or system quota exceeded
+  /api/v1/jobs/{job_id}:
+    get:
+      summary: Read job status, stage and bounded logs
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: job_id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Current job state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '404':
+          description: Job not found or not accessible
+  /api/v1/jobs/{job_id}/artifacts/{artifact_id}:
+    get:
+      summary: Download a completed job artifact
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: job_id
+          required: true
+          schema: { type: string }
+        - in: path
+          name: artifact_id
+          required: true
+          schema: { type: string }
+      responses:
+        '302':
+          description: Redirect to a short-lived signed object URL
+        '404':
+          description: Artifact not found or not accessible
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    JobSubmission:
+      type: object
+      additionalProperties: false
+      required: [pdk, flow, template, source, source_filename]
+      properties:
+        pdk:
+          type: string
+          enum: [sky130, gf180mcu]
+        flow:
+          type: string
+          enum: [rtl, spice]
+        template:
+          type: string
+          enum: [counter, fsm, inverter]
+        source:
+          type: string
+          maxLength: 200000
+        source_filename:
+          type: string
+          maxLength: 128
+    Job:
+      type: object
+      required: [job_id, status]
+      properties:
+        job_id: { type: string }
+        status:
+          type: string
+          enum: [queued, running, succeeded, failed, cancelled]
+        stage:
+          type: string
+          enum: [validate, synth, floorplan, place, route, verify, gds, spice, layout]
+        logs: { type: string }
+        artifacts:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id: { type: string }
+              name: { type: string }
