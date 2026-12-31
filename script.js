@@ -39,7 +39,7 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
   // Section reveals: content stays visible by default; motion is progressive enhancement.
-  const revealEls = $('.reveal');
+  const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
     try {
       const revealObserver = new IntersectionObserver((entries, observer) => {
