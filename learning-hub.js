@@ -105,3 +105,60 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
   });
  });
 })();
+
+/* Cloud silicon workbench client. Real execution requires window.SILICON_STUDIO_API_BASE. */
+(() => {
+ const $=s=>document.querySelector(s);
+ const source=$('#studioSource'),template=$('#studioTemplate'),pdk=$('#studioPdk'),flow=$('#studioFlow');
+ if(!source||!template||!pdk||!flow)return;
+ const samples={
+  counter:{file:'counter.v',flow:'rtl',hint:'Verilog starter · synthesizable RTL',code:`module counter4(input wire clk, input wire rst_n, output reg [3:0] count);\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) count <= 4'b0000;\n    else count <= count + 1'b1;\n  end\nendmodule\n`},
+  fsm:{file:'traffic_light.v',flow:'rtl',hint:'Verilog starter · finite-state machine',code:`module traffic_light(input wire clk, input wire rst_n, output reg [2:0] lights);\n  localparam RED=2'd0, GREEN=2'd1, YELLOW=2'd2;\n  reg [1:0] state;\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) state <= RED;\n    else case(state)\n      RED: state <= GREEN;\n      GREEN: state <= YELLOW;\n      default: state <= RED;\n    endcase\n  end\n  always @* begin\n    case(state)\n      RED: lights=3'b100; GREEN: lights=3'b010;\n      default: lights=3'b001;\n    endcase\n  end\nendmodule\n`},
+  inverter:{file:'cmos_inverter.sp',flow:'spice',hint:'SPICE starter · transient simulation deck',code:`* CMOS inverter starter deck - adapt device models to the selected PDK\n.param VDD=1.8\nVDD vdd 0 {VDD}\nVIN in 0 PULSE(0 {VDD} 0 100p 100p 5n 10n)\n* Replace placeholders with the PDK model include and correct device names.\n.include "YOUR_PDK_MODEL_FILE"\nMP out in vdd vdd pmos W=1u L=0.15u\nMN out in 0 0 nmos W=0.5u L=0.15u\nCLOAD out 0 10f\n.tran 10p 40n\n.control\nrun\nplot v(in) v(out)\n.endc\n.end\n`}
+ };
+ const consoleEl=$('#studioConsole'),status=$('#studioJobStatus'),jobId=$('#studioJobId'),artifacts=$('#studioArtifacts');
+ let pollHandle=null,jobActive=false;
+ function log(s){consoleEl.textContent=s}
+ function load(){const x=samples[template.value];source.value=x.code;$('#studioFilename').textContent=x.file;$('#studioSourceHint').textContent=x.hint;flow.value=x.flow;updateCount();resetStages()}
+ function updateCount(){$('#studioCharCount').textContent=source.value.length+' characters'}
+ function resetStages(){document.querySelectorAll('.pipeline-stage').forEach((n,i)=>{n.classList.toggle('active',i===0);n.classList.remove('complete','running')})}
+ function setStage(name,state){const n=document.querySelector('.pipeline-stage[data-stage="'+name+'"]');if(n){n.classList.remove('active','running','complete');n.classList.add(state)}}
+ template.addEventListener('change',load);source.addEventListener('input',updateCount);
+ flow.addEventListener('change',()=>{if(flow.value==='rtl'&&samples[template.value].flow!=='rtl')status.textContent='Select an RTL template for the RTL-to-GDSII flow.';if(flow.value==='spice'&&samples[template.value].flow!=='spice')status.textContent='Select the CMOS inverter SPICE template for this flow.'});
+ $('#studioReset').addEventListener('click',load);
+ $('#studioClear').addEventListener('click',()=>{log('Console cleared.');jobId.textContent='NO JOB SUBMITTED';});
+ async function submit(){
+  if(jobActive)return;
+  const api=(window.SILICON_STUDIO_API_BASE||'').replace(/\/$/,'');
+  if(!api){status.textContent='Cloud runner is not deployed/configured. No EDA job was started.';log('Submission blocked: window.SILICON_STUDIO_API_BASE is not configured.\n\nRequired service: POST /api/v1/jobs and GET /api/v1/jobs/{job_id}.');return}
+  if((flow.value==='rtl'&&samples[template.value].flow!=='rtl')||(flow.value==='spice'&&samples[template.value].flow!=='spice')){status.textContent='Template and flow do not match.';return}
+  const text=source.value.trim();
+  if(!text){status.textContent='Source is empty.';return}
+  if(flow.value==='rtl'&&!/\bmodule\b/.test(text)){status.textContent='RTL validation: expected a Verilog module declaration.';return}
+  if(flow.value==='spice'&&!/^\.end\s*$/im.test(text)){status.textContent='SPICE validation: expected an .end statement.';return}
+  jobActive=true;status.textContent='Submitting job…';log('Submitting source and flow configuration to cloud runner…');resetStages();setStage('validate','running');
+  try{
+   const response=await fetch(api+'/api/v1/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pdk:pdk.value,flow:flow.value,template:template.value,source:text,source_filename:samples[template.value].file})});
+   if(!response.ok)throw new Error('Job submission failed ('+response.status+').');
+   const job=await response.json();if(!job.job_id)throw new Error('Runner response did not include job_id.');
+   jobId.textContent='JOB '+job.job_id;status.textContent='Job queued: '+(job.status||'queued');log('Job '+job.job_id+'\nPDK: '+pdk.value+'\nFlow: '+flow.value+'\nStatus: '+(job.status||'queued'));
+   pollHandle=setInterval(()=>poll(api,job.job_id),4000);await poll(api,job.job_id);
+  }catch(e){jobActive=false;setStage('validate','active');status.textContent=e.message;log('Cloud runner error: '+e.message+'\nNo successful execution is being reported.')}
+ }
+ async function poll(api,id){
+  try{
+   const r=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id));if(!r.ok)throw new Error('Status request failed ('+r.status+').');
+   const j=await r.json();status.textContent='Job '+(j.status||'running');log((j.logs||'Job '+id+' · '+(j.status||'running'))+'');
+   const stages=['validate','synth','floorplan','place','route','verify','gds'];const idx=stages.indexOf(j.stage);
+   stages.forEach((s,i)=>{if(i<idx)setStage(s,'complete');else if(i===idx)setStage(s,'running')});
+   if(j.status==='succeeded'||j.status==='failed'||j.status==='cancelled'){
+    clearInterval(pollHandle);pollHandle=null;jobActive=false;
+    if(j.status==='succeeded'){stages.forEach(s=>setStage(s,'complete'));status.textContent='Execution completed.'}
+    else status.textContent='Job '+j.status+'. Inspect the console and reports.';
+    const links=Array.isArray(j.artifacts)?j.artifacts:[];
+    artifacts.innerHTML='<b>ARTIFACTS</b>'+ (links.length?links.map(a=>{const link=document.createElement('a');link.href=api+'/api/v1/jobs/'+encodeURIComponent(id)+'/artifacts/'+encodeURIComponent(a.id);link.textContent=a.name||a.id;link.target='_blank';link.rel='noopener noreferrer';return link.outerHTML}).join(''):'<span>No artifacts returned by runner.</span>');
+   }
+  }catch(e){if(pollHandle)clearInterval(pollHandle);pollHandle=null;jobActive=false;status.textContent=e.message;log('Unable to retrieve job status: '+e.message)}
+ }
+ $('#studioRun').addEventListener('click',submit);load();
+})();
