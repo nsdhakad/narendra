@@ -116,7 +116,7 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
  const source=$('#studioSource'),template=$('#studioTemplate'),pdk=$('#studioPdk'),flow=$('#studioFlow'),mode=$('#studioMode');
  if(!source||!template||!pdk||!flow)return;
  const samples={
-  counter:{file:'counter.v',flow:'rtl',hint:'Verilog starter · synthesizable RTL',code:`module counter4(input wire clk, input wire rst_n, output reg [3:0] count);\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) count <= 4'b0000;\n    else count <= count + 1'b1;\n  end\nendmodule\n`},
+  and_gate:{file:'and_gate.v',flow:'rtl',hint:'Quick RTL smoke test · 2-input combinational AND gate',code:`module and_gate(input wire a, input wire b, output wire y);\n  assign y = a & b;\nendmodule\n`},\n  counter:{file:'counter.v',flow:'rtl',hint:'Verilog starter · synthesizable RTL',code:`module counter4(input wire clk, input wire rst_n, output reg [3:0] count);\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) count <= 4'b0000;\n    else count <= count + 1'b1;\n  end\nendmodule\n`},
   fsm:{file:'traffic_light.v',flow:'rtl',hint:'Verilog starter · finite-state machine',code:`module traffic_light(input wire clk, input wire rst_n, output reg [2:0] lights);\n  localparam RED=2'd0, GREEN=2'd1, YELLOW=2'd2;\n  reg [1:0] state;\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) state <= RED;\n    else case(state)\n      RED: state <= GREEN;\n      GREEN: state <= YELLOW;\n      default: state <= RED;\n    endcase\n  end\n  always @* begin\n    case(state)\n      RED: lights=3'b100; GREEN: lights=3'b010;\n      default: lights=3'b001;\n    endcase\n  end\nendmodule\n`},
   inverter:{file:'cmos_inverter.sp',flow:'spice',hint:'SPICE starter · transient simulation deck',code:`* CMOS inverter starter deck - adapt device models to the selected PDK\n.param VDD=1.8\nVDD vdd 0 {VDD}\nVIN in 0 PULSE(0 {VDD} 0 100p 100p 5n 10n)\n* Replace placeholders with the PDK model include and correct device names.\n.include "YOUR_PDK_MODEL_FILE"\nMP out in vdd vdd pmos W=1u L=0.15u\nMN out in 0 0 nmos W=0.5u L=0.15u\nCLOAD out 0 10f\n.tran 10p 40n\n.control\nrun\nplot v(in) v(out)\n.endc\n.end\n`}
  };
@@ -185,4 +185,31 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
  });
  runButton.addEventListener('click',()=>{if(mode&&mode.value==='local'){status.textContent='Local Docker jobs are run from your local environment. Download the source and follow LOCAL-DOCKER.md; this page cannot control your local Docker daemon.';return}submit()});
  load();updateMode();
+})();
+
+
+/* Waiting-room learning cards and quick VLSI quiz. */
+(() => {
+ const insights=[
+  ['Why does placement matter?','Placement determines where standard cells sit. Poor placement can increase wire length, congestion and timing delay.'],
+  ['What does CTS do?','Clock-tree synthesis builds a clock distribution network to control insertion delay and skew across sequential elements.'],
+  ['Why can routing affect timing?','Long or congested interconnect adds resistance and capacitance. Extracted parasitics can change delay and signal integrity.'],
+  ['DRC versus LVS','DRC checks layout geometry against manufacturing rules. LVS compares the extracted layout connectivity with the intended netlist.'],
+  ['What is setup slack?','Setup slack is the margin between required and arrival times. Negative setup slack indicates a setup timing violation.'],
+  ['Why synthesize RTL?','Synthesis transforms a behavioral RTL description into a technology-mapped gate-level netlist under constraints.']
+ ];
+ const questions=[
+  {q:'Which check detects whether layout geometry follows manufacturing rules?',o:['LVS','DRC','STA'],a:1,e:'DRC checks layout geometry against the process design rules.'},
+  {q:'What is the main purpose of clock-tree synthesis?',o:['Distribute the clock','Create the RTL','Extract the GDS file'],a:0,e:'CTS builds a clock network and manages clock insertion delay and skew.'},
+  {q:'Which metric indicates timing margin?',o:['Cell count','Slack','Die area'],a:1,e:'Slack is the difference between required and actual arrival time.'},
+  {q:'What does LVS compare?',o:['Layout and schematic/netlist connectivity','Power and area','Two clock frequencies'],a:0,e:'LVS compares the extracted layout netlist with the reference netlist.'}
+ ];
+ let insight=0,question=0,answered=false;
+ const title=document.getElementById('jobInsightTitle'),body=document.getElementById('jobInsightText'),count=document.getElementById('jobInsightCount');
+ const renderInsight=()=>{if(!title)return;title.textContent=insights[insight][0];body.textContent=insights[insight][1];count.textContent=String(insight+1).padStart(2,'0')+' / '+String(insights.length).padStart(2,'0')};
+ const qEl=document.getElementById('jobQuizQuestion'),opts=document.getElementById('jobQuizOptions'),feedback=document.getElementById('jobQuizFeedback');
+ const renderQuestion=()=>{if(!qEl)return;answered=false;const q=questions[question];qEl.textContent=q.q;feedback.textContent='Choose an answer to reveal the explanation.';opts.innerHTML='';q.o.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(answered)return;answered=true;feedback.textContent=(i===q.a?'Correct. ':'Not quite. ')+q.e;opts.querySelectorAll('button').forEach((x,n)=>{x.disabled=true;x.classList.toggle('correct',n===q.a);x.classList.toggle('incorrect',n===i&&i!==q.a)})});opts.appendChild(b)})};
+ document.getElementById('jobInsightNext')?.addEventListener('click',()=>{insight=(insight+1)%insights.length;renderInsight()});
+ document.getElementById('jobQuizNext')?.addEventListener('click',()=>{question=(question+1)%questions.length;renderQuestion()});
+ renderInsight();renderQuestion();
 })();
