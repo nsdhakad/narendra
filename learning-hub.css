@@ -121,3 +121,8 @@
 .workbench-output{border:1px solid var(--line);border-radius:5px;overflow:hidden}.output-head{display:flex;justify-content:space-between;padding:10px 12px;background:var(--panel2);font:8px "DM Mono",monospace;color:var(--teal)}.output-head span{color:var(--muted)}.workbench-output pre{min-height:72px;max-height:240px;overflow:auto;margin:0;padding:13px;background:#080e18;color:#b8d6c9;white-space:pre-wrap;font:10px/1.65 "DM Mono",monospace}.workbench-artifacts{display:grid;gap:5px;padding:11px 12px;background:var(--panel2)}.workbench-artifacts b{font:8px "DM Mono",monospace;color:var(--teal)}.workbench-artifacts span{font-size:9px;color:var(--muted);line-height:1.6}.workbench-notice{margin-top:14px;padding:12px 14px;border-left:2px solid var(--teal);background:var(--bg-soft)}.workbench-notice b{font-size:9px}.workbench-notice p{font-size:9px;line-height:1.7;color:var(--muted);margin:5px 0 0}
 .pipeline-stage.complete{border-color:#51bd91;opacity:1}.pipeline-stage.running{border-color:#e0a84e;opacity:1}
 @media(max-width:700px){.silicon-workbench{padding:15px}.workbench-heading{display:block}.workbench-status{display:inline-block;margin-top:12px}.workbench-config{grid-template-columns:1fr}.workbench-pipeline{grid-template-columns:repeat(2,1fr)}.editor-top small{display:none}.workbench-actions .learn-btn{width:100%;justify-content:center}}
+
+/* Hybrid execution selector layout */
+.workbench-config{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.workbench-config{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.workbench-config{grid-template-columns:1fr}}
