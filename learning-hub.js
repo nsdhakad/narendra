@@ -146,7 +146,9 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
   if(flow.value==='spice'&&!/^\.end\s*$/im.test(text)){status.textContent='SPICE validation: expected an .end statement.';return}
   jobActive=true;status.textContent='Submitting job…';log('Submitting source and flow configuration to cloud runner…');resetStages();setStage('validate','running');
   try{
-   const turnstileToken=window.SILICON_STUDIO_TURNSTILE_TOKEN||'';
+   const turnstileResponse=document.querySelector('input[name="cf-turnstile-response"]');
+   const turnstileToken=(turnstileResponse&&turnstileResponse.value)||window.SILICON_STUDIO_TURNSTILE_TOKEN||'';
+   window.SILICON_STUDIO_TURNSTILE_TOKEN=turnstileToken;
    if(!turnstileToken)throw new Error('Complete the Cloudflare security check before submitting.');
    const response=await fetch(api+'/api/v1/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pdk:pdk.value,flow:flow.value,template:template.value,source:text,source_filename:samples[template.value].file,turnstile_token:turnstileToken})});
    if(!response.ok)throw new Error('Job submission failed ('+response.status+').');
