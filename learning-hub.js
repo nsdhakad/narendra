@@ -91,3 +91,17 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
   if(search)search.value='';apply();
  }));
 })();
+
+/* Expandable practical design challenges */
+(() => {
+ document.querySelectorAll('.studio-challenge-toggle').forEach(button => {
+  button.addEventListener('click', () => {
+   const panel = button.nextElementSibling;
+   const expanded = button.getAttribute('aria-expanded') === 'true';
+   button.setAttribute('aria-expanded', String(!expanded));
+   panel.hidden = expanded;
+   const icon = button.querySelector('i');
+   if (icon) icon.textContent = expanded ? '+' : '−';
+  });
+ });
+})();
