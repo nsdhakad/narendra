@@ -81,7 +81,7 @@ components:
       properties:
         pdk:
           type: string
-          enum: [sky130, gf180mcu]
+          enum: [sky130, gf180mcu, ihp_sg13g2, freepdk45, asu_ptm, scmos]
         flow:
           type: string
           enum: [rtl, spice]
