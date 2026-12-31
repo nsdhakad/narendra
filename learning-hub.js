@@ -61,3 +61,33 @@ $('#imcReset')?.addEventListener('click',()=>{mac.value='1';move.value='70';eff.
 updateImc();
 $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcAnswer').textContent=b.dataset.answer==='move'?'Correct — the goal is to reduce the cost of moving operands between memory and compute.':'Not quite. IMC is motivated by reducing data movement, not simply increasing clock frequency.';}));
 })();
+
+/* Learning-track catalogue search and category filters */
+(() => {
+ const cards=[...document.querySelectorAll('.track-card')];
+ const search=document.getElementById('trackSearch');
+ const empty=document.getElementById('trackEmpty');
+ const filters=[...document.querySelectorAll('.track-filter')];
+ if(!cards.length)return;
+ let category='all';
+ function apply(){
+  const term=(search?.value||'').trim().toLowerCase();let shown=0;
+  cards.forEach(card=>{
+   const matchCategory=category==='all'||card.dataset.category===category;
+   const matchText=!term||(card.dataset.search+' '+card.textContent).toLowerCase().includes(term);
+   card.hidden=!(matchCategory&&matchText);if(!card.hidden)shown++;
+  });
+  if(empty)empty.hidden=shown!==0;
+ }
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  category=button.dataset.filter;
+  filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+  apply();
+ }));
+ search?.addEventListener('input',apply);
+ document.querySelectorAll('[data-path-filter]').forEach(link=>link.addEventListener('click',()=>{
+  const filter=link.dataset.pathFilter;category=filter;
+  filters.forEach(item=>{const active=item.dataset.filter===filter;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+  if(search)search.value='';apply();
+ }));
+})();
