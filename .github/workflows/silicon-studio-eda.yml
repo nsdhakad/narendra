@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 -m venv .eda-venv
           .eda-venv/bin/python -m pip install --upgrade pip
-          .eda-venv/bin/python -m pip install openlane
+          .eda-venv/bin/python -m pip install openlane==2.3.10
           .eda-venv/bin/openlane --version
 
       - name: Run OpenLane 2 reference design on SKY130A
