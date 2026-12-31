@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e18">
+<meta name="description" content="An interactive VLSI learning hub: explore CMOS inverter behaviour, 6T SRAM operation, and in-memory computing architecture through hands-on browser labs.">
+<title>Learn VLSI | Interactive Circuit & Architecture Labs — Narendra Dhakad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=learning-hub-20261231"><link rel="stylesheet" href="learning-hub.css?v=1">
+<script defer src="script.js?v=learning-hub-20261231"></script><script defer src="learning-hub.js?v=1"></script>
+</head>
+<body class="learning-page">
+<div class="reading-progress"><span id="readingProgress"></span></div>
+<header class="header" id="top">
+<a aria-label="Narendra Singh Dhakad home" class="brand" href="index.html#top"><span class="brand-mark">N<span></span></span><span class="brand-name">NARENDRA <b>DHAKAD</b></span></a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle" id="menuToggle"><i></i><i></i></button>
+<nav aria-label="Main navigation" class="nav" id="nav"><a href="index.html">Home</a><a class="active" href="learn.html">Learn VLSI</a><a href="research.html">Research</a><a href="resources.html">Resources</a><a class="nav-contact" href="contact.html">Contact <span>↗</span></a></nav>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Light mode</span></button>
+</header>
+<main class="learn-main">
+<section class="learn-hero">
+<div class="learn-kicker"><span class="learn-pulse"></span> INTERACTIVE VLSI LEARNING HUB / BROWSER LABS</div>
+<h1>Understand the chip.<br><em>One experiment at a time.</em></h1>
+<p>Move beyond diagrams. Change inputs, observe circuit behaviour, explore memory operations, and see why bringing computation closer to data matters.</p>
+<div class="learn-hero-actions"><a class="learn-btn primary" href="#labs">Start exploring <span>↓</span></a><a class="learn-btn secondary" href="#roadmap">Follow the learning path</a></div>
+<div class="learn-proof"><span>03 INTERACTIVE LABS</span><i></i><span>NO INSTALLATION REQUIRED</span><i></i><span>LEARN BY EXPERIMENTING</span></div>
+</section>
+<section class="learn-section" id="labs">
+<div class="learn-section-head"><div><div class="learn-kicker">THE HANDS-ON LABS</div><h2>Three ideas. Three ways to think like a chip designer.</h2></div><p>Each lab includes a live model, a guided explanation, and a small challenge. The numerical models are educational illustrations, not foundry-characterized simulations.</p></div>
+<div class="lab-tabs" role="tablist" aria-label="Choose an interactive lab">
+<button class="lab-tab active" id="tab-inverter" role="tab" aria-selected="true" aria-controls="lab-inverter" data-lab="inverter"><span>01</span> CMOS inverter</button>
+<button class="lab-tab" id="tab-sram" role="tab" aria-selected="false" aria-controls="lab-sram" data-lab="sram"><span>02</span> SRAM cell</button>
+<button class="lab-tab" id="tab-imc" role="tab" aria-selected="false" aria-controls="lab-imc" data-lab="imc"><span>03</span> IMC architecture</button>
+</div>
+<section class="lab-panel active" id="lab-inverter" role="tabpanel" aria-labelledby="tab-inverter">
+<div class="lab-intro"><div><div class="learn-kicker">LAB 01 / DEVICE + CIRCUIT FUNDAMENTALS</div><h3>CMOS inverter explorer</h3><p>See how complementary PMOS and NMOS transistors translate an input voltage into its inverted output. Sweep the input and inspect the transfer characteristic.</p></div><div class="lab-tag">VOLTAGE TRANSFER</div></div>
+<div class="lab-workspace">
+<div class="lab-visual inverter-visual">
+<div class="visual-label">COMPLEMENTARY MOS NETWORK</div>
+<svg viewBox="0 0 520 330" role="img" aria-label="CMOS inverter schematic showing PMOS connected to VDD, NMOS connected to ground, common input and output">
+<g class="wire"><path d="M260 34V77 M260 140V180 M260 180V226 M260 289V306 M260 180H400"/></g>
+<path class="rail" d="M215 34H305 M215 306H305"/>
+<text x="260" y="22" text-anchor="middle" class="svg-accent">VDD</text><text x="260" y="326" text-anchor="middle" class="svg-muted">GND</text>
+<rect x="225" y="78" width="70" height="62" rx="7" class="transistor"/><text x="260" y="105" text-anchor="middle" class="svg-main">PMOS</text><text x="260" y="123" text-anchor="middle" class="svg-muted">P-channel</text>
+<rect x="225" y="226" width="70" height="62" rx="7" class="transistor"/><text x="260" y="253" text-anchor="middle" class="svg-main">NMOS</text><text x="260" y="271" text-anchor="middle" class="svg-muted">N-channel</text>
+<path class="wire" d="M95 180H225 M95 180V180 M295 180H400"/><circle cx="400" cy="180" r="5" class="node"/>
+<text x="85" y="164" text-anchor="end" class="svg-accent">VIN</text><text x="412" y="164" class="svg-accent">VOUT</text>
+<path class="wire thin" d="M205 109H225 M205 257H225"/><text x="185" y="105" text-anchor="end" class="svg-muted">Gate</text>
+<text x="410" y="196" class="svg-muted" id="inv-state-label">OUTPUT HIGH</text>
+<path class="wire thin" d="M260 140V180 M260 180V226"/>
+<circle cx="260" cy="180" r="5" class="node"/>
+</svg>
+<div class="voltage-readouts"><div><span>INPUT · VIN</span><b id="vinReadout">0.00 V</b></div><div><span>OUTPUT · VOUT</span><b id="voutReadout">1.00 V</b></div><div><span>LOGIC STATE</span><b id="logicReadout">HIGH (1)</b></div></div>
+</div>
+<div class="lab-controls">
+<div class="control-head"><h4>Experiment controls</h4><button class="text-action" id="invReset" type="button">Reset</button></div>
+<label class="range-label" for="vinSlider"><span>Input voltage (VIN)</span><strong id="vinControlValue">0.00 V</strong></label><input id="vinSlider" type="range" min="0" max="1" step="0.01" value="0" aria-describedby="vinHint">
+<div class="range-ends"><span>0 V · LOW</span><span id="vddRangeLabel">1 V · HIGH</span></div><p class="control-hint" id="vinHint">Move the slider to sweep the input from 0 V to VDD.</p>
+<label class="range-label" for="vddSlider"><span>Supply voltage (VDD)</span><strong id="vddControlValue">1.00 V</strong></label><input id="vddSlider" type="range" min="0.6" max="1.8" step="0.1" value="1">
+<div class="curve-wrap"><div class="curve-title">ILLUSTRATIVE VOLTAGE TRANSFER CURVE</div><svg viewBox="0 0 340 180" role="img" aria-label="Illustrative inverter voltage transfer curve"><path class="chart-grid" d="M34 12V148H324 M34 80H324 M179 12V148"/><path class="chart-curve" id="invCurve" d="M34 16 C125 16 139 17 156 87 S190 144 324 144"/><path class="chart-marker" id="invMarker" d="M34 16V148 M34 16H324"/><text x="34" y="166">0</text><text x="324" y="166" text-anchor="end">VIN / VDD</text><text x="22" y="16" text-anchor="end">1</text><text x="22" y="148" text-anchor="end">0</text></svg></div>
+</div>
+</div>
+<div class="concept-strip"><div><b>PMOS ON</b><span>Pulls output toward VDD when input is low.</span></div><div><b>NMOS ON</b><span>Pulls output toward ground when input is high.</span></div><div><b>SWITCHING REGION</b><span>Both devices influence the transition near the threshold.</span></div></div>
+<div class="challenge"><span>QUICK CHECK</span><p>When VIN is close to 0 V, which transistor pulls the output high?</p><div class="answer-actions"><button type="button" data-answer="p">PMOS</button><button type="button" data-answer="n">NMOS</button></div><p class="answer-feedback" id="invAnswer" aria-live="polite"></p></div>
+</section>
+<section class="lab-panel" id="lab-sram" role="tabpanel" aria-labelledby="tab-sram" hidden>
+<div class="lab-intro"><div><div class="learn-kicker">LAB 02 / MEMORY CIRCUITS</div><h3>6T SRAM cell explorer</h3><p>Explore the six-transistor bit cell: two cross-coupled inverters store a bit, while two access transistors connect the internal nodes to complementary bitlines.</p></div><div class="lab-tag">HOLD · WRITE · READ</div></div>
+<div class="lab-workspace sram-workspace">
+<div class="lab-visual sram-visual"><div class="visual-label">6T SRAM · CONCEPTUAL CELL</div>
+<svg viewBox="0 0 560 350" role="img" aria-label="Conceptual six transistor SRAM cell with two cross-coupled inverters, two access transistors, word line and complementary bit lines">
+<path class="wire" d="M80 45V305 M480 45V305 M80 95H480 M80 255H480"/>
+<text x="80" y="28" text-anchor="middle" class="svg-accent">BL</text><text x="480" y="28" text-anchor="middle" class="svg-accent">BLB</text>
+<path class="wire" d="M80 115H185 M375 115H480 M80 235H185 M375 235H480"/>
+<rect x="185" y="85" width="190" height="60" rx="8" class="transistor"/><text x="280" y="110" text-anchor="middle" class="svg-main">ACCESS</text><text x="280" y="128" text-anchor="middle" class="svg-muted">2 × NMOS</text>
+<path class="wire" d="M280 145V168 M280 168H205 M280 168H355 M205 168V184 M355 168V184"/>
+<rect x="145" y="184" width="120" height="70" rx="8" class="transistor"/><rect x="295" y="184" width="120" height="70" rx="8" class="transistor"/>
+<text x="205" y="213" text-anchor="middle" class="svg-main">INV A</text><text x="205" y="233" text-anchor="middle" class="svg-muted">2 transistors</text>
+<text x="355" y="213" text-anchor="middle" class="svg-main">INV B</text><text x="355" y="233" text-anchor="middle" class="svg-muted">2 transistors</text>
+<path class="wire" d="M265 219H295 M205 254V285H355V254 M205 285H125V235 M355 285H435V235"/>
+<path class="wire thin" d="M30 115H185 M30 235H145"/><text x="22" y="104" class="svg-accent">WL</text>
+<text x="280" y="324" text-anchor="middle" class="svg-muted">CROSS-COUPLED STORAGE LATCH</text>
+<circle cx="205" cy="168" r="5" class="node"/><circle cx="355" cy="168" r="5" class="node"/>
+</svg>
+<div class="sram-state"><div><span>STORED NODE Q</span><b id="sramQ">0</b></div><div><span>COMPLEMENT Q̅</span><b id="sramQB">1</b></div><div><span>WORD LINE</span><b id="sramWL">LOW</b></div></div>
+</div>
+<div class="lab-controls">
+<div class="control-head"><h4>Operate the cell</h4><button class="text-action" id="sramReset" type="button">Reset</button></div>
+<div class="sram-actions"><button type="button" class="sram-action" id="write0">Write 0</button><button type="button" class="sram-action" id="write1">Write 1</button><button type="button" class="sram-action" id="readSram">Read</button><button type="button" class="sram-action" id="holdSram">Hold</button></div>
+<div class="sram-operation" id="sramOperation" aria-live="polite"><span>STANDBY</span><b>Cell initialized to 0.</b><p>Select a write, read, or hold operation to see what happens inside the cell.</p></div>
+<div class="bitline-display"><div><span>BITLINE · BL</span><b id="blValue">—</b></div><div><span>BITLINE BAR · BLB</span><b id="blbValue">—</b></div></div>
+<div class="control-note"><b>Remember</b><p>Read and write access is controlled by the word line. In a real SRAM macro, sensing, precharge, write drivers, timing, and cell stability all matter.</p></div>
+</div>
+</div>
+<div class="concept-strip"><div><b>6 TRANSISTORS</b><span>Two PMOS + two NMOS form the latch; two NMOS provide access.</span></div><div><b>HOLD</b><span>Word line low isolates the latch from the bitlines.</span></div><div><b>READ / WRITE</b><span>Word line high connects the internal nodes to BL and BLB.</span></div></div>
+<div class="challenge"><span>QUICK CHECK</span><p>What keeps the stored bit stable when the word line is low?</p><div class="answer-actions"><button type="button" data-answer="latch">Cross-coupled inverters</button><button type="button" data-answer="bl">Bitlines</button></div><p class="answer-feedback" id="sramAnswer" aria-live="polite"></p></div>
+</section>
+<section class="lab-panel" id="lab-imc" role="tabpanel" aria-labelledby="tab-imc" hidden>
+<div class="lab-intro"><div><div class="learn-kicker">LAB 03 / COMPUTER ARCHITECTURE</div><h3>In-memory computing architecture explorer</h3><p>Compare a conventional compute path with an illustrative memory-centric path. Change the workload and data-movement assumptions to understand the architectural trade-off.</p></div><div class="lab-tag">DATA MOVEMENT VS COMPUTE</div></div>
+<div class="lab-workspace imc-workspace">
+<div class="lab-visual imc-visual"><div class="visual-label">ARCHITECTURE DATAFLOW</div>
+<div class="architecture-compare">
+<div class="arch-lane"><div class="arch-name">CONVENTIONAL</div><div class="arch-block memory-block"><span>MEMORY</span><small>Weights + data</small></div><div class="data-arrow"><i></i><span>TRANSFER</span><i></i></div><div class="arch-block compute-block"><span>PROCESSOR</span><small>MAC operations</small></div><div class="data-arrow return-arrow"><i></i><span>RESULT</span><i></i></div><div class="arch-block memory-block small-block"><span>MEMORY</span><small>Write-back</small></div></div>
+<div class="arch-lane imc-lane"><div class="arch-name">IN-MEMORY COMPUTING</div><div class="arch-block memory-block"><span>MEMORY ARRAY</span><small>Stored weights</small></div><div class="imc-compute"><span>COMPUTE</span><b>×</b><small>Near / in array</small></div><div class="data-arrow"><i></i><span>PARTIAL RESULTS</span><i></i></div><div class="arch-block compute-block"><span>ACCUMULATE</span><small>Digital periphery</small></div></div>
+</div>
+<div class="imc-insight" id="imcInsight">The conventional path repeatedly transfers operands between memory and a processor. IMC aims to reduce that movement by performing selected operations close to stored data.</div>
+</div>
+<div class="lab-controls">
+<div class="control-head"><h4>Workload assumptions</h4><button class="text-action" id="imcReset" type="button">Reset</button></div>
+<label class="range-label" for="macSlider"><span>Multiply-accumulate operations</span><strong id="macValue">1.0 M</strong></label><input id="macSlider" type="range" min="0.1" max="10" step="0.1" value="1">
+<label class="range-label" for="moveSlider"><span>Data movement cost emphasis</span><strong id="moveValue">70%</strong></label><input id="moveSlider" type="range" min="10" max="95" step="5" value="70">
+<label class="range-label" for="imcEfficiency"><span>Illustrative movement reduction</span><strong id="effValue">60%</strong></label><input id="imcEfficiency" type="range" min="10" max="90" step="5" value="60">
+<div class="imc-metrics"><div><span>CONVENTIONAL INDEX</span><b id="convMetric">100</b></div><div><span>IMC INDEX</span><b id="imcMetric">58</b></div><div><span>MODELLED REDUCTION</span><b id="savingMetric">42%</b></div></div>
+<div class="metric-bars"><div><span>Conventional</span><div><i id="convBar"></i></div></div><div><span>IMC scenario</span><div><i id="imcBar"></i></div></div></div>
+<p class="control-hint">Normalized illustrative cost index only. This is not measured energy, latency, or a prediction for a specific SRAM / RRAM macro.</p>
+</div>
+</div>
+<div class="concept-strip"><div><b>DATA MOVEMENT</b><span>Moving operands can consume substantial system energy and time.</span></div><div><b>COMPUTE NEAR MEMORY</b><span>Reduces some transfers while introducing peripheral and integration trade-offs.</span></div><div><b>DESIGN TRADE-OFF</b><span>Precision, array size, ADC/DAC, mapping, and workload shape matter.</span></div></div>
+<div class="challenge"><span>QUICK CHECK</span><p>What is the primary architectural motivation for IMC?</p><div class="answer-actions"><button type="button" data-answer="move">Reduce data movement</button><button type="button" data-answer="clock">Increase clock frequency only</button></div><p class="answer-feedback" id="imcAnswer" aria-live="polite"></p></div>
+</section>
+</section>
+<section class="learn-section roadmap-section" id="roadmap">
+<div class="learn-section-head"><div><div class="learn-kicker">A SUGGESTED LEARNING SEQUENCE</div><h2>Build intuition, then connect the layers.</h2></div><p>Use the labs as anchors for a broader VLSI learning journey—from transistor behaviour to memory circuits and system architecture.</p></div>
+<div class="roadmap-grid">
+<article class="roadmap-card"><span>01 / FOUNDATIONS</span><h3>CMOS &amp; digital circuits</h3><p>Start with MOS operation, inverter VTC, noise margins, propagation delay, power, and basic logic gates.</p><ul><li>NMOS / PMOS operation</li><li>CMOS inverter and sizing</li><li>Combinational logic</li></ul><a href="#lab-inverter" data-open-lab="inverter">Open inverter lab ↗</a></article>
+<article class="roadmap-card"><span>02 / MEMORY DESIGN</span><h3>SRAM &amp; memory systems</h3><p>Move from a bit cell to read/write peripherals, timing, stability, and memory architecture.</p><ul><li>6T / 8T / 10T SRAM</li><li>Read, write &amp; hold</li><li>SNM and memory timing</li></ul><a href="#lab-sram" data-open-lab="sram">Open SRAM lab ↗</a></article>
+<article class="roadmap-card"><span>03 / ARCHITECTURE</span><h3>AI hardware &amp; IMC</h3><p>Connect memory behaviour to dataflows, MAC arrays, RISC-V control, and efficient inference.</p><ul><li>Data movement &amp; energy</li><li>Memory-centric dataflows</li><li>IMC + processor integration</li></ul><a href="#lab-imc" data-open-lab="imc">Open IMC lab ↗</a></article>
+</div>
+</section>
+<section class="learn-section toolkit-section">
+<div class="learn-section-head"><div><div class="learn-kicker">KEEP GOING</div><h2>From browser experiments to real design tools.</h2></div><p>Once the concepts are clear, use open tools and structured practice to deepen your understanding.</p></div>
+<div class="toolkit-grid"><a href="resources.html"><b>VLSI resource library ↗</b><span>Learning links, videos, and design resources.</span></a><a href="research.html"><b>Research directions ↗</b><span>Explore memory-centric computing and AI hardware.</span></a><a href="chip-gallery.html"><b>Chip &amp; project gallery ↗</b><span>See architectures and research implementations.</span></a></div>
+<div class="learn-note"><b>About the models</b><p>These labs are interactive conceptual teaching aids. The inverter uses a simplified illustrative transfer model; the SRAM interface abstracts the transistor-level read/write sequence; and the IMC comparison uses a normalized scenario index. They are not SPICE, extracted-layout, silicon, or foundry PDK simulations.</p></div>
+</section>
+</main>
+<footer class="footer learn-footer"><a class="brand" href="index.html#top"><span class="brand-mark">N<span></span></span><span class="brand-name">NARENDRA <b>DHAKAD</b></span></a><span class="footer-note">Learn · Experiment · Design · Innovate</span><a class="inline-link" href="index.html">Back to portfolio ↗</a></footer>
+</body></html>
