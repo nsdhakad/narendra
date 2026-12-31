@@ -1452,3 +1452,89 @@ html[data-theme="light"] .research .selected-focus :where(p,small,.mono) {
 html[data-theme="light"] .research .dm-section {
   color: #172335 !important;
 }
+
+
+/* Unified logo alignment across experience, education, timelines and sponsor pages. */
+.org-logo-mini,
+.edu-logo,
+.edu-card-logo,
+.sponsor-logo {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: end;
+  align-self: center;
+  flex: 0 0 auto;
+  width: 112px !important;
+  height: 64px !important;
+  min-width: 112px;
+  min-height: 64px;
+  padding: 4px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.org-logo-mini img,
+.edu-logo img,
+.edu-card-logo img,
+.sponsor-logo img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: auto !important;
+}
+.timeline-entry {
+  grid-template-columns: 150px 12px minmax(0,1fr) 120px !important;
+}
+.timeline-entry .org-logo-mini {
+  grid-column: 4;
+  grid-row: 1;
+  width: 112px !important;
+  max-width: 112px !important;
+}
+.subpage-list-item {
+  grid-template-columns: 150px minmax(0,1fr) 120px !important;
+}
+.education-entry {
+  grid-template-columns: 100px minmax(0,1fr) 112px 18px !important;
+}
+.sponsor-logo {
+  width: 112px !important;
+  height: 64px !important;
+  min-width: 112px;
+}
+@media (max-width: 760px) {
+  .timeline-entry { grid-template-columns: 92px 10px minmax(0,1fr) 82px !important; gap: 10px; }
+  .timeline-entry .org-logo-mini,
+  .subpage-list-item .org-logo-mini,
+  .org-logo-mini,
+  .edu-logo,
+  .edu-card-logo {
+    width: 78px !important;
+    height: 52px !important;
+    min-width: 78px;
+    min-height: 52px;
+  }
+  .subpage-list-item { grid-template-columns: 92px minmax(0,1fr) 82px !important; gap: 10px; }
+  .education-entry { grid-template-columns: 70px minmax(0,1fr) 78px 14px !important; }
+}
+@media (max-width: 480px) {
+  .timeline-entry { grid-template-columns: 1fr 72px !important; }
+  .timeline-entry time { grid-column: 1; }
+  .timeline-entry .timeline-dot { display: none; }
+  .timeline-entry .timeline-detail { grid-column: 1; }
+  .timeline-entry .org-logo-mini { grid-column: 2; grid-row: 1 / span 2; }
+  .subpage-list-item { grid-template-columns: 1fr 72px !important; }
+  .subpage-list-item>.date { grid-column: 1; }
+  .subpage-list-item>.org-logo-mini { grid-column: 2; grid-row: 1 / span 2; }
+  .subpage-list-item>div:not(.date) { grid-column: 1; }
+  .org-logo-mini,.edu-logo,.edu-card-logo { width: 68px !important; height: 48px !important; min-width:68px; min-height:48px; }
+}
