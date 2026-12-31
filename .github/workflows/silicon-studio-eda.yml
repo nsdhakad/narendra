@@ -1,5 +1,7 @@
 name: Free SKY130A EDA demo
 
+run-name: Silicon Studio job ${{ github.event.client_payload.job_id || github.run_number }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -8,6 +10,8 @@ on:
         required: true
         type: boolean
         default: false
+  repository_dispatch:
+    types: [silicon_studio_job]
 
 permissions:
   contents: read
@@ -18,12 +22,19 @@ concurrency:
 
 jobs:
   openlane-demo:
-    if: inputs.confirm == true
+    if: github.event_name == 'repository_dispatch' || inputs.confirm == true
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Record submitted job metadata
+        env:
+          JOB_ID: ${{ github.event.client_payload.job_id || format('manual-{0}', github.run_number) }}
+        run: |
+          mkdir -p eda-output
+          printf 'Job ID: %s\\nTrigger: %s\\n' "$JOB_ID" "${{ github.event_name }}" | tee eda-output/JOB_INFO.txt
 
       - name: Install system dependencies
         run: |
