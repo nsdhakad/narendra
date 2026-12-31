@@ -109,7 +109,7 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
 /* Cloud silicon workbench client. Real execution requires window.SILICON_STUDIO_API_BASE. */
 (() => {
  const $=s=>document.querySelector(s);
- const source=$('#studioSource'),template=$('#studioTemplate'),pdk=$('#studioPdk'),flow=$('#studioFlow');
+ const source=$('#studioSource'),template=$('#studioTemplate'),pdk=$('#studioPdk'),flow=$('#studioFlow'),mode=$('#studioMode');
  if(!source||!template||!pdk||!flow)return;
  const samples={
   counter:{file:'counter.v',flow:'rtl',hint:'Verilog starter · synthesizable RTL',code:`module counter4(input wire clk, input wire rst_n, output reg [3:0] count);\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) count <= 4'b0000;\n    else count <= count + 1'b1;\n  end\nendmodule\n`},
@@ -160,5 +160,14 @@ $$('#lab-imc [data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#imcA
    }
   }catch(e){if(pollHandle)clearInterval(pollHandle);pollHandle=null;jobActive=false;status.textContent=e.message;log('Unable to retrieve job status: '+e.message)}
  }
- $('#studioRun').addEventListener('click',submit);load();
+ const runButton=$('#studioRun');
+ function updateMode(){const local=mode&&mode.value==='local';runButton.textContent=local?'Local mode · see setup guide':'Validate & submit cloud job ↗';status.textContent=local?'Local mode: download the source and follow silicon-studio-cloud/LOCAL-DOCKER.md.':'Cloud mode: submit to the configured hosted runner.'}
+ if(mode)mode.addEventListener('change',updateMode);
+ $('#studioDownload').addEventListener('click',()=>{
+  const blob=new Blob([source.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=samples[template.value].file;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  status.textContent='Downloaded '+samples[template.value].file+'. Use the matching PDK setup in the local Docker guide.';
+  log('Local source export ready.\nFile: '+samples[template.value].file+'\nPDK preset: '+pdk.value+'\nFlow: '+flow.value+'\n\nSee silicon-studio-cloud/LOCAL-DOCKER.md for local environment setup.');
+ });
+ runButton.addEventListener('click',()=>{if(mode&&mode.value==='local'){status.textContent='Local Docker jobs are run from your local environment. Download the source and follow LOCAL-DOCKER.md; this page cannot control your local Docker daemon.';return}submit()});
+ load();updateMode();
 })();
