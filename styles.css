@@ -1408,3 +1408,47 @@ html[data-theme="light"] .flow-transfer-caption,
 html[data-theme="light"] .flow-transfer-status { color:#60788b; }
 html[data-theme="light"] .flow-weight-lane { border-top-color:#cbdbe4; }
 html[data-theme="light"] .system-mode-description { color:#536b80 !important; }
+
+
+/* Research section surface follows the selected site theme. */
+html[data-theme="light"] .research {
+  background: #f3f6fa !important;
+  border-top-color: #dbe3ec !important;
+}
+html[data-theme="light"] .research .section-index {
+  color: #61758a !important;
+}
+html[data-theme="light"] .research .section-index i {
+  background: #aebdcb !important;
+}
+html[data-theme="light"] .research .section-aside {
+  color: #53677c !important;
+}
+html[data-theme="light"] .research .section-heading {
+  color: #172335 !important;
+}
+html[data-theme="light"] .research .section-heading em {
+  background: linear-gradient(105deg,#087f78,#5146a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .research .research-card {
+  background: #fff !important;
+  border-color: #d0dbe5 !important;
+  color: #172335 !important;
+}
+html[data-theme="light"] .research .research-card p {
+  color: #526176 !important;
+}
+html[data-theme="light"] .research .selected-focus {
+  background: #fff !important;
+  border-color: #cbd8e3 !important;
+  color: #172335 !important;
+}
+html[data-theme="light"] .research .selected-focus :where(p,small,.mono) {
+  color: #526176 !important;
+}
+html[data-theme="light"] .research .dm-section {
+  color: #172335 !important;
+}
