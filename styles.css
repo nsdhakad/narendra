@@ -1571,3 +1571,67 @@ html[data-theme="light"] .research .dm-section {
     border: 0 !important;
   }
 }
+
+
+/* Homepage Education section: enlarge all three institution logos,
+   including IIT Indore, SGSITS and IGEC. */
+#education .education-list .subpage-list-item {
+  grid-template-columns: 100px minmax(0,1fr) 112px !important;
+  align-items: center !important;
+  column-gap: 18px !important;
+}
+#education .education-list .subpage-list-item > .org-logo-mini {
+  width: 104px !important;
+  height: 104px !important;
+  min-width: 104px !important;
+  min-height: 104px !important;
+  max-width: 104px !important;
+  padding: 3px !important;
+  justify-self: end !important;
+  align-self: center !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+#education .education-list .subpage-list-item > .org-logo-mini img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+@media (max-width: 760px) {
+  #education .education-list .subpage-list-item {
+    grid-template-columns: 66px minmax(0,1fr) 76px !important;
+    column-gap: 9px !important;
+  }
+  #education .education-list .subpage-list-item > .org-logo-mini {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    max-width: 72px !important;
+  }
+}
+@media (max-width: 480px) {
+  #education .education-list .subpage-list-item {
+    grid-template-columns: 1fr 72px !important;
+    column-gap: 8px !important;
+  }
+  #education .education-list .subpage-list-item > .date {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  #education .education-list .subpage-list-item > .education-details {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  #education .education-list .subpage-list-item > .org-logo-mini {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    min-height: 68px !important;
+    max-width: 68px !important;
+  }
+}
