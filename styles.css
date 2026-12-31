@@ -1084,3 +1084,95 @@ html[data-theme="light"] :where(.page-link-card strong,.gallery-item strong,.sub
 html[data-theme="light"] :where(.page-link-card:hover,.gallery-item:hover,.subpage-card:hover){
   border-color:var(--teal);
 }
+
+
+/* Site-wide typography normalization. Keep accents, but remove legacy fixed
+   dark-palette text colours that were leaking into light pages (and vice versa). */
+html[data-theme="light"] main :where(
+  p,li,dd,dt,small,time,figcaption,blockquote,
+  .meta,.subtle,.description,.summary,.caption,.card-meta,.detail-label,
+  .timeline-detail p,.section-aside,.body-copy,.about-side p,
+  .subpage-hero p,.subpage-section p,.subpage-section li,
+  .paper-entry p,.activity-record small,.photo-album-content p,
+  .photo-repository-action p,.scholar-metric-card small,
+  .resource-description,.project-description,.project-fields p,
+  .education-line,.system-disclaimer,.workbench-panel>p
+):not(a):not(button):not(.accent):not(.eyebrow){
+  color:#526176 !important;
+}
+html[data-theme="light"] main :where(
+  h1,h2,h3,h4,h5,h6,
+  .entry-title,.card-title,.page-link-card strong,.gallery-item strong,
+  .subpage-card h3,.activity-record strong,.photo-album-content h3,
+  .photo-repository-action h3,.academic-profile-text strong,
+  .project-fields strong,.workbench-panel h3
+){
+  color:#172335 !important;
+}
+html[data-theme="light"] main :where(
+  .section-index,.eyebrow,.date,.edu-year,.impact-no,
+  .card-number,.step-kicker,.detail-label,.panel-state
+){color:#087f78 !important}
+html[data-theme="light"] main a:not(.button):not(.social-icon):not(.org-logo-mini){
+  color:inherit;
+}
+html[data-theme="light"] main a:not(.button):not(.social-icon):not(.org-logo-mini):hover{
+  color:#087f78;
+}
+
+/* Restore contrast for all common secondary labels and controls on dark pages. */
+html:not([data-theme="light"]) main :where(
+  p,li,dd,dt,small,time,figcaption,
+  .meta,.subtle,.description,.summary,.caption,.card-meta,
+  .section-aside,.body-copy,.about-side p,.timeline-detail p,
+  .subpage-hero p,.subpage-section p,.subpage-section li,
+  .paper-entry p,.activity-record small,.photo-album-content p,
+  .photo-repository-action p,.resource-description,
+  .project-description,.project-fields p,.education-line,
+  .system-disclaimer,.workbench-panel>p
+):not(a):not(button):not(.accent){
+  color:#aebbd0;
+}
+html:not([data-theme="light"]) main :where(
+  h1,h2,h3,h4,h5,h6,.entry-title,.card-title,
+  .page-link-card strong,.gallery-item strong,.subpage-card h3,
+  .activity-record strong,.photo-album-content h3,
+  .photo-repository-action h3,.academic-profile-text strong,
+  .project-fields strong,.workbench-panel h3
+){color:#f1f5fb}
+html:not([data-theme="light"]) main :where(
+  .section-index,.eyebrow,.date,.edu-year,.impact-no,
+  .card-number,.step-kicker,.detail-label,.panel-state
+){color:#8edfd4}
+
+/* Explicitly style common action controls so component-level legacy rules cannot
+   leave text and backgrounds with insufficient contrast. */
+html[data-theme="light"] main :where(
+  .system-tab,.system-small-button,.system-action,.system-view-tabs button,
+  .control-button,.abstract-button,.filter-button,.tab-button
+){
+  color:#203247 !important;
+  background:#fff !important;
+  border-color:#bdcbd9 !important;
+}
+html:not([data-theme="light"]) main :where(
+  .system-tab,.system-small-button,.system-action,.system-view-tabs button,
+  .control-button,.abstract-button,.filter-button,.tab-button
+){
+  color:#e8f0fa;
+  border-color:#40536b;
+}
+html[data-theme="light"] main :where(
+  .system-tab[aria-selected="true"],.system-tab[aria-pressed="true"],
+  .system-small-button[aria-pressed="true"],.control-button[aria-pressed="true"]
+){
+  color:#075f5a !important;
+  background:#e8f5f3 !important;
+  border-color:#79bcb5 !important;
+}
+html[data-theme="light"] main :where(.system-action-primary,.button-primary){
+  color:#fff !important;background:#087f78 !important;border-color:#087f78 !important;
+}
+html:not([data-theme="light"]) main :where(.system-action-primary,.button-primary){
+  color:#07131b !important;background:var(--teal) !important;
+}
