@@ -176,6 +176,23 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
     artifacts.innerHTML='<b>ARTIFACTS</b>';
     if(j.status==='succeeded'){const achievement=document.createElement('span');achievement.textContent='Milestone unlocked: first cloud design run completed.';achievement.className='job-achievement';artifacts.appendChild(achievement)}
      if(links.length){links.forEach(a=>{const link=document.createElement('button');link.type='button';link.className='studio-secondary-btn';link.textContent='Download '+(a.name||a.id);link.addEventListener('click',async()=>{try{link.disabled=true;const file=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id)+'/artifacts/'+encodeURIComponent(a.id),{headers:{'Authorization':'Bearer '+accessToken}});if(!file.ok)throw new Error('Artifact download failed ('+file.status+').');const blob=await file.blob();const objectUrl=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=objectUrl;anchor.download='eda-artifact-'+a.id+'.zip';document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(objectUrl);}catch(err){status.textContent=err.message;}finally{link.disabled=false;}});artifacts.appendChild(link);});}else{const empty=document.createElement('span');empty.textContent='No artifacts returned by runner.';artifacts.appendChild(empty);}
+    if(j.status==='succeeded'&&template.value==='and_gate_full'){
+     const layoutArtifact=links.find(a=>(a.name||'').includes('and_gate_full'));
+     if(layoutArtifact){
+      try{
+       status.textContent='Execution completed. Loading GDSII layout into inspector…';
+       const response=await fetch(api+'/api/v1/jobs/'+encodeURIComponent(id)+'/artifacts/'+encodeURIComponent(layoutArtifact.id),{headers:{'Authorization':'Bearer '+accessToken}});
+       if(!response.ok)throw new Error('Unable to retrieve layout artifact ('+response.status+').');
+       if(!window.fflate||!window.loadSiliconStudioLayout)throw new Error('Layout decoder or inspector is not ready. Reload the page.');
+       const archive=window.fflate.unzipSync(new Uint8Array(await response.arrayBuffer()));
+       const key=Object.keys(archive).find(name=>name.endsWith('layout/layout.json'));
+       if(!key)throw new Error('The full physical-design artifact contains no layout/layout.json. Check the GDSII conversion log.');
+       window.loadSiliconStudioLayout(JSON.parse(new TextDecoder().decode(archive[key])));
+       status.textContent='Physical design completed. GDSII layout loaded in Interactive Layout Inspector.';
+       document.getElementById('layout-inspector')?.scrollIntoView({behavior:'smooth',block:'start'});
+      }catch(error){status.textContent='Physical design completed, but layout auto-load failed: '+error.message;}
+     }
+    }
    }
   }catch(e){if(pollHandle)clearInterval(pollHandle);pollHandle=null;jobActive=false;status.textContent=e.message;log('Unable to retrieve job status: '+e.message)}
  }
