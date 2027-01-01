@@ -152,9 +152,12 @@ window.siliconStudioTurnstileExpired = () => { window.SILICON_STUDIO_TURNSTILE_T
    const turnstileToken=(turnstileResponse&&turnstileResponse.value)||window.SILICON_STUDIO_TURNSTILE_TOKEN||'';
    window.SILICON_STUDIO_TURNSTILE_TOKEN=turnstileToken;
    if(!turnstileToken)throw new Error('Complete the Cloudflare security check before submitting.');
+   log('Submitting template: '+template.value+'\\nPDK: '+pdk.value+'\\nFlow: '+flow.value+'\\nWaiting for API response…');
    const response=await fetch(api+'/api/v1/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pdk:pdk.value,flow:flow.value,template:template.value,source:text,source_filename:samples[template.value].file,turnstile_token:turnstileToken})});
-   if(!response.ok)throw new Error('Job submission failed ('+response.status+').');
-   const job=await response.json();if(!job.job_id||!job.access_token)throw new Error('Runner response did not include private job credentials.');
+   const responseText=await response.text();
+   let job={};try{job=responseText?JSON.parse(responseText):{}}catch(_){job={message:responseText}}
+   if(!response.ok)throw new Error('Job submission failed ('+response.status+'): '+(job.error||job.message||job.detail||responseText||'No error details returned by API.'));
+   if(!job.job_id||!job.access_token)throw new Error('Runner response did not include private job credentials.');
     jobAccessTokens.set(job.job_id,job.access_token);
    jobId.textContent='JOB '+job.job_id;status.textContent='Job queued: '+(job.status||'queued');log('Job '+job.job_id+'\nPDK: '+pdk.value+'\nFlow: '+flow.value+'\nStatus: '+(job.status||'queued'));
    pollHandle=setInterval(()=>poll(api,job.job_id),4000);await poll(api,job.job_id);
