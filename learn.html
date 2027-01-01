@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=learning-hub-20261231"><link rel="stylesheet" href="learning-hub.css?v=layout-inspector-20270101">
 <script>window.SILICON_STUDIO_API_BASE="https://silicon-studio-api.nsdhakad93.workers.dev";window.SILICON_STUDIO_TURNSTILE_TOKEN="";window.siliconStudioTurnstileSuccess=function(token){window.SILICON_STUDIO_TURNSTILE_TOKEN=token;};window.siliconStudioTurnstileExpired=function(){window.SILICON_STUDIO_TURNSTILE_TOKEN="";};</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script defer src="script.js?v=learning-hub-20261231"></script><script defer src="learning-hub.js?v=and-gate-editor-fix-20270101"></script><script defer src="layout-viewer.js?v=layout-inspector-20270101"></script>
+<script defer src="script.js?v=learning-hub-20261231"></script><script defer src="learning-hub.js?v=and-gate-editor-fix-20270101"></script><script defer src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script><script defer src="layout-viewer.js?v=layout-inspector-auto-20270101"></script>
 </head>
 <body class="learning-page">
 <div class="reading-progress"><span id="readingProgress"></span></div>
@@ -102,7 +102,7 @@
       <optgroup label="Open foundry PDKs"><option value="sky130">SkyWater SKY130A · 130 nm</option><option value="gf180mcu">GlobalFoundries GF180MCU · 180 nm</option><option value="ihp_sg13g2">IHP SG13G2 · 130 nm BiCMOS</option></optgroup>
       <optgroup label="Educational / predictive models"><option value="freepdk45">NC State FreePDK45 · research PDK</option><option value="asu_ptm">ASU Predictive Technology Model (PTM)</option><option value="scmos">Generic SCMOS lambda-rule deck</option></optgroup>
     </select></label>
-    <label>DESIGN TEMPLATE<select id="studioTemplate"><option value="and_gate">2-input AND gate · RTL (quick test)</option><option value="counter">4-bit counter · RTL</option><option value="fsm">Traffic-light FSM · RTL</option><option value="inverter">CMOS inverter · SPICE</option></select></label>
+    <label>DESIGN TEMPLATE<select id="studioTemplate"><option value="and_gate">2-input AND gate · RTL (quick test)</option><option value="and_gate_full">2-input AND gate · full SKY130A physical design</option><option value="counter">4-bit counter · RTL</option><option value="fsm">Traffic-light FSM · RTL</option><option value="inverter">CMOS inverter · SPICE</option></select></label>
     <label>EXECUTION TARGET<select id="studioMode"><option value="cloud">Hosted cloud runner</option><option value="local">Local Docker environment</option></select></label>
     <label>DESIGN FLOW<select id="studioFlow"><option value="rtl">RTL → GDSII</option><option value="spice">SPICE → layout / verification</option></select></label>
   </div>
