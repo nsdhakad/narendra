@@ -31,6 +31,7 @@ function load(data){
  visible=new Set(layers.map(l=>l.key));selected=null;measurePoints=[];bounds={minX:Infinity,minY:Infinity,maxX:-Infinity,maxY:-Infinity};shapes.forEach(s=>s.points.forEach(p=>{bounds.minX=Math.min(bounds.minX,p[0]);bounds.minY=Math.min(bounds.minY,p[1]);bounds.maxX=Math.max(bounds.maxX,p[0]);bounds.maxY=Math.max(bounds.maxY,p[1])}));if(!shapes.length)bounds=null;
  empty.hidden=true;showLayers();fit();selection.textContent=(data.top_cell||'Layout loaded')+' · '+shapes.length+' polygons';
 }
+window.loadSiliconStudioLayout=load;
 fileInput?.addEventListener('change',async()=>{const f=fileInput.files?.[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){readout.textContent='Unable to load layout: '+e.message}});
 document.getElementById('layoutFit')?.addEventListener('click',fit);
 document.getElementById('layoutZoomIn')?.addEventListener('click',()=>{scale*=1.35;draw()});
