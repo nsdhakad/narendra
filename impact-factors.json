@@ -1,26 +1,28 @@
 {
   "schemaVersion": 1,
   "description": "Cached journal-level Impact Factors. Refreshed monthly by .github/workflows/update-impact-factors.yml from official publisher journal pages.",
-  "lastAttemptAt": null,
-  "lastSuccessfulRefresh": null,
+  "lastAttemptAt": "2027-01-01",
+  "lastSuccessfulRefresh": "2027-01-01",
   "journals": {
     "ieee-tcas-i": {
       "name": "IEEE Transactions on Circuits and Systems I: Regular Papers",
       "publisher": "IEEE/Circuits and Systems Society",
       "url": "https://ieee-cas.org/publication/TCAS-I",
       "value": "5.6",
-      "metricYear": 2025,
-      "lastCheckedAt": null,
-      "status": "seeded"
+      "metricYear": null,
+      "lastCheckedAt": "2027-01-01",
+      "status": "live",
+      "lastFetchStatus": "success"
     },
     "frontiers-nanotechnology": {
       "name": "Frontiers in Nanotechnology",
       "publisher": "Frontiers",
       "url": "https://www.frontiersin.org/journals/nanotechnology/about",
-      "value": "5.8",
+      "value": "9.1",
       "metricYear": null,
-      "lastCheckedAt": null,
-      "status": "seeded"
+      "lastCheckedAt": "2027-01-01",
+      "status": "live",
+      "lastFetchStatus": "success"
     },
     "ieee-trans-nanotechnology": {
       "name": "IEEE Transactions on Nanotechnology",
@@ -29,7 +31,9 @@
       "value": "2.5",
       "metricYear": null,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "publisher page fetched, but no unambiguous Impact Factor pattern was found"
     },
     "ieee-embedded-systems-letters": {
       "name": "IEEE Embedded Systems Letters",
@@ -38,7 +42,9 @@
       "value": "1.7",
       "metricYear": null,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "publisher page fetched, but no unambiguous Impact Factor pattern was found"
     },
     "analog-integrated-circuits-and-signal-processing": {
       "name": "Analog Integrated Circuits and Signal Processing",
@@ -47,7 +53,9 @@
       "value": "1.8",
       "metricYear": 2025,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "publisher page fetched, but no unambiguous Impact Factor pattern was found"
     },
     "circuits-systems-signal-processing": {
       "name": "Circuits, Systems, and Signal Processing",
@@ -56,7 +64,9 @@
       "value": "2.5",
       "metricYear": 2025,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "publisher page fetched, but no unambiguous Impact Factor pattern was found"
     },
     "ieee-trans-electron-devices": {
       "name": "IEEE Transactions on Electron Devices",
@@ -65,7 +75,9 @@
       "value": "3.6",
       "metricYear": null,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "publisher page fetched, but no unambiguous Impact Factor pattern was found"
     },
     "journal-computational-electronics": {
       "name": "Journal of Computational Electronics",
@@ -74,7 +86,9 @@
       "value": "2.8",
       "metricYear": 2025,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "publisher page fetched, but no unambiguous Impact Factor pattern was found"
     },
     "neurocomputing": {
       "name": "Neurocomputing",
@@ -83,7 +97,9 @@
       "value": "6",
       "metricYear": null,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "403 Client Error: Forbidden for url: https://www.sciencedirect.com/journal/neurocomputing"
     },
     "microelectronics-reliability": {
       "name": "Microelectronics Reliability",
@@ -92,7 +108,9 @@
       "value": "1.6",
       "metricYear": null,
       "lastCheckedAt": null,
-      "status": "seeded"
+      "status": "seeded",
+      "lastFetchStatus": "cached",
+      "lastError": "403 Client Error: Forbidden for url: https://www.sciencedirect.com/journal/microelectronics-reliability"
     }
   }
 }
